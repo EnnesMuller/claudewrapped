@@ -1,7 +1,30 @@
 {
-  "name": "claudewrapped",
+  "name": "@musfaa/claudewrapped",
   "version": "1.3.0",
-  "description": "Your year with Claude Code, wrapped. A Spotify-Wrapped-style story of your tokens, models, projects and habits, built from your local Claude Code logs.",
+  "description": "Claude Wrapped: Spotify Wrapped for Claude Code. A year-in-review story of your tokens, models, projects, streaks and Claude personality, built from your local Claude Code logs.",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "claude-wrapped",
+    "wrapped",
+    "spotify-wrapped",
+    "year-in-review",
+    "tokens",
+    "usage",
+    "anthropic",
+    "stats",
+    "cli"
+  ],
+  "homepage": "https://musfaa.github.io/claudewrapped/",
+  "bugs": {
+    "url": "https://github.com/musfaa/claudewrapped/issues"
+  },
+  "license": "MIT",
+  "author": "musfaa (https://github.com/musfaa)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/musfaa/claudewrapped.git"
+  },
   "bin": {
     "claudewrapped": "bin/claudewrapped"
   },
@@ -13,11 +36,5 @@
   ],
   "engines": {
     "node": ">=18"
-  },
-  "keywords": ["claude", "claude-code", "wrapped", "tokens", "usage", "anthropic", "stats"],
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/musfaa/claudewrapped.git"
   }
 }

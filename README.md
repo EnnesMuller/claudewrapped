@@ -4,10 +4,10 @@
 
 <p align="center"><img src="assets/demo.gif" width="300" alt="Claude Wrapped story slides playing one after another"></p>
 
-<p align="center"><b><a href="https://musfaa.github.io/claudewrapped/">See the live demo →</a></b> (sample data) · <a href="https://musfaa.github.io/claudewrapped/about/">Guide and FAQ</a></p>
+<p align="center"><b><a href="https://musfaa.github.io/claudewrapped/">See the live demo →</a></b> (sample data) · <a href="https://musfaa.github.io/claudewrapped/about/">Guide and FAQ</a> · <a href="https://www.npmjs.com/package/@musfaa/claudewrapped">npm</a></p>
 
 ```bash
-npx -y github:musfaa/claudewrapped
+npx -y @musfaa/claudewrapped
 ```
 
 It reads the session logs Claude Code already keeps on your machine, so there is nothing to sign into and nothing is uploaded. Install it as a plugin and it pops up by itself: right away with your year so far, and then **every year on December 3** with *"Here's your Claude Wrapped for the year 2026"*. Every slide can be shared straight to Instagram or saved to your photos.
@@ -19,7 +19,7 @@ You need [Node.js](https://nodejs.org) 18 or newer and some Claude Code history.
 ### Option 1: one command
 
 ```bash
-npx -y github:musfaa/claudewrapped
+npx -y @musfaa/claudewrapped
 ```
 
 Your Wrapped opens in the browser and is saved as `~/claude-wrapped-<year>.html`.
@@ -46,7 +46,7 @@ You can pass the same options as the CLI, for example `/claudewrapped:wrapped --
 ### Option 3: install the CLI globally
 
 ```bash
-npm install -g github:musfaa/claudewrapped
+npm install -g @musfaa/claudewrapped
 claudewrapped
 ```
 

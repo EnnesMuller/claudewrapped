@@ -13,7 +13,7 @@ claudewrapped $ARGUMENTS
 If `claudewrapped` is not found on the PATH, run this instead:
 
 ```
-npx -y github:musfaa/claudewrapped $ARGUMENTS
+npx -y @musfaa/claudewrapped $ARGUMENTS
 ```
 
 It scans the local Claude Code logs, writes a self-contained HTML story and opens it in the browser. It can take up to a minute on large histories, so give the command a timeout of at least 5 minutes.
