@@ -6,7 +6,7 @@
 
 **[See the live demo →](https://aethernode42.github.io/token-wrapped/)** (sample data)
 
-It reads the session logs Claude Code already keeps on your machine, so there is nothing to sign into and nothing is uploaded. The result is a single HTML file you can open, tap through, and save as a shareable image.
+It reads the session logs Claude Code already keeps on your machine, so there is nothing to sign into and nothing is uploaded. Install it as a plugin and it pops up by itself: right away with your year so far, and then **every year on December 3** with *"Here's your Claude Wrapped for the year 2026"*. Every slide can be shared straight to Instagram or saved to your photos.
 
 ## Get your Wrapped
 
@@ -29,13 +29,15 @@ Inside Claude Code (terminal, desktop app or IDE), add the marketplace and insta
 /plugin install token-wrapped@token-wrapped
 ```
 
-Then just run:
+That's it. Your Wrapped pops up in Claude Code right away (your year so far), and again every December 3 with the full year: a notification, a toast and a pane with your numbers, a **Play my Wrapped** button and a link that opens it on your phone.
+
+You can also make one any time:
 
 ```
 /token-wrapped:wrapped
 ```
 
-You can pass the same options as the CLI, for example `/token-wrapped:wrapped --all --private`.
+You can pass the same options as the CLI, for example `/token-wrapped:wrapped --all --private`. `/wrapped-popup` brings the pop-up back.
 
 ### Option 3: install the CLI globally
 
@@ -56,8 +58,28 @@ token-wrapped
 | `--dir path` | Scan another Claude config folder (repeatable) |
 | `--no-open` | Don't open the browser |
 | `--json` | Print the raw stats as JSON |
+| `--sync` | Only copy new usage into the ledger |
+| `--summary` | Build quietly and print a short JSON summary (used by the plugin) |
+| `--no-ledger` | Read the logs directly, without the ledger |
 
-Controls in the story: tap or press **→** to skip ahead, **←** to go back, hold to pause, **P** to pause. The last slide has a **Download image** button that saves a 1080×1920 share card.
+Controls in the story: tap or press **→** to skip ahead, **←** to go back, hold to pause, **P** to pause, **S** to share the current slide.
+
+## Share it
+
+Every slide is drawn as a 1080×1920 image, the size of an Instagram or TikTok story.
+
+- **On your phone:** tap **Share** on any slide, or **Share all slides** at the end, and pick Instagram (or Save Image to put it in your gallery). To get your Wrapped onto your phone, use the link the pop-up and the CLI give you (it starts with `https://aethernode42.github.io/token-wrapped/#d=`), or tap it in the pop-up in the Claude mobile app.
+- **On a computer** (Claude desktop app, browser, terminal): **Save** downloads the slide as a PNG; **Download all slides** saves the set.
+
+The link carries your stats, compressed, after the `#`. Browsers never send that part to a server, so the page reads it on your device and nothing is stored anywhere. Anyone you give the link to can see those stats, so share the images and keep the link to yourself (or make it with `--private`).
+
+## Every December 3
+
+The plugin keeps a small ledger of your usage in `~/.claude/token-wrapped/` (counts, timestamps, model and tool names, folder names; never your prompts or code). Claude Code deletes old session logs after 30 days, so without it a December Wrapped would only see one month. The ledger is topped up in the background each time a session starts and takes well under a second once it is built.
+
+From December 3 the next session pops up that year's Wrapped. If a session is already open it shows within the hour, and a week before the day the plugin books a notification with the Claude app so it reaches you on the 3rd. Missed December? It catches up in January.
+
+Without the plugin, run `token-wrapped --sync` now and then (or keep `cleanupPeriodDays` high) to keep the year complete. `TOKEN_WRAPPED_HOME` moves the ledger, and `--no-ledger` reads the logs directly.
 
 ## What's in it
 
@@ -72,7 +94,7 @@ Controls in the story: tap or press **→** to skip ahead, **←** to go back, h
 9. Prime time: a 24-hour clock of when you work and your busiest weekday
 10. What your usage would cost at API list prices, and how much prompt caching saved
 11. Your Claude personality, like *The Night Owl Builder* or *The Golden Hour Operator*
-12. A share card you can download
+12. A summary card, plus Share and Download buttons for every slide
 
 ## How it works
 
@@ -86,18 +108,19 @@ Costs use Anthropic's public per-token prices for each model, including the cach
 
 ## Notes
 
-- Claude Code deletes session logs older than 30 days by default. To keep a full year of history, raise `cleanupPeriodDays` in `~/.claude/settings.json` (for example to `400`).
+- The ledger starts the day you first run it, so for this year it can only go back as far as your oldest log. Raising `cleanupPeriodDays` in `~/.claude/settings.json` (for example to `400`) keeps more logs as a backup.
 - Only Claude Code usage is counted. Chats on claude.ai and the Claude mobile apps don't leave local logs, so they can't be included.
 - Large histories are fine: about 7 GB of logs takes roughly 15 seconds.
 
 ## Contributing
 
-Ideas for new slides, better personalities or fixes are welcome. The whole project is two files with no dependencies:
+Ideas for new slides, better personalities or fixes are welcome. There are no dependencies:
 
-- `bin/token-wrapped`: reads the logs and computes the stats
-- `docs/index.html`: the story page (it also serves as the live demo, using sample data when no stats are injected)
+- `bin/token-wrapped`: reads the logs, keeps the ledger and computes the stats
+- `docs/index.html`: the story page and its image export (also the live demo, with sample data when no stats are injected)
+- `hooks/register.tsx`: the plugin's pop-up (a Claude Code mod), tested in `tests/` with `claude plugin test .`
 
-Open `docs/index.html?slide=5&still` to jump to a slide and freeze it while you design.
+Open `docs/index.html?slide=5&still` to jump to a slide and freeze it while you design, or `?png=5` to see exactly the image it shares.
 
 ## License
 
