@@ -1,4 +1,4 @@
-# Claude Wrapped (token-wrapped)
+# Claude Wrapped (spotify wrap but for claude)
 
 **Your year with Claude Code, wrapped.** A Spotify-Wrapped-style story of every token you and Claude traded: total tokens, your top models, projects and tools, your busiest day, longest streak, what it would have cost at API prices, and your Claude personality.
 
