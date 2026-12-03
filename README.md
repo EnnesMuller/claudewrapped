@@ -2,9 +2,13 @@
 
 **Your year with Claude Code, wrapped.** A Spotify-Wrapped-style story of every token you and Claude traded: total tokens, your top models, projects and tools, your busiest day, longest streak, what it would have cost at API prices, and your Claude personality.
 
-![Claude Wrapped preview](assets/preview.png)
+<p align="center"><img src="assets/demo.gif" width="300" alt="Claude Wrapped story slides playing one after another"></p>
 
-**[See the live demo →](https://musfaa.github.io/claudewrapped/)** (sample data)
+<p align="center"><b><a href="https://musfaa.github.io/claudewrapped/">See the live demo →</a></b> (sample data)</p>
+
+```bash
+npx -y github:musfaa/claudewrapped
+```
 
 It reads the session logs Claude Code already keeps on your machine, so there is nothing to sign into and nothing is uploaded. Install it as a plugin and it pops up by itself: right away with your year so far, and then **every year on December 3** with *"Here's your Claude Wrapped for the year 2026"*. Every slide can be shared straight to Instagram or saved to your photos.
 
@@ -67,6 +71,10 @@ Controls in the story: tap or press **→** to skip ahead, **←** to go back, h
 ## Share it
 
 Every slide is drawn as a 1080×1920 image, the size of an Instagram or TikTok story.
+
+![Claude Wrapped slides](assets/preview.png)
+
+**Posting yours?** Tag it **#ClaudeWrapped** so others can find it. Make it with `--private` first if you'd rather keep your project names to yourself.
 
 - **On your phone:** tap **Share** at the top of any slide and pick Instagram, or Save Image to put it in your gallery. On the last slide, **Download this card** and **Download all slides** save the images. To get your Wrapped onto your phone, use the link the pop-up and the CLI give you (it starts with `https://musfaa.github.io/claudewrapped/#d=`), or tap it in the pop-up in the Claude mobile app.
 - **On a computer** (Claude desktop app, browser, terminal): **Save** downloads the slide as a PNG; **Download all slides** saves the set.
