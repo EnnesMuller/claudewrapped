@@ -9,7 +9,7 @@
       "name": "token-wrapped",
       "source": "./",
       "description": "Your year with Claude Code, wrapped: total tokens, top models, projects, tools, streaks and your Claude personality.",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "category": "fun"
     }
   ]

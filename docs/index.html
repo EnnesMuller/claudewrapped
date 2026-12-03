@@ -141,7 +141,7 @@
   <div class="topline" id="topline">
     <div class="brand"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#spark"/></svg><span>Claude Wrapped</span></div>
     <div class="tools">
-      <button class="icon-btn" id="shareBtn" aria-label="Download this slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span id="shareLabel">Download</span></button>
+      <button class="icon-btn" id="shareBtn" aria-label="Share this slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span id="shareLabel">Share</span></button>
       <button class="icon-btn" id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
     </div>
   </div>
@@ -776,6 +776,7 @@ const toBlob = (cv) => new Promise((res) => cv.toBlob(res, 'image/png'));
 
 // ------------------------------------------------------------------ share / save
 const isTouch = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
+const canShareFiles = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] })); } catch { return false; } })();
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2200); }
 function download(blob, name) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
@@ -789,17 +790,28 @@ function showSheet(blob, text) {
   document.getElementById('sheet').classList.add('open');
   setPaused(true);
 }
-// Every device: a PNG download (on a phone it lands in Downloads or Files, ready to post).
-async function shareFiles(blobs, names) {
+// Phones: the system share sheet (Instagram, Save Image, Messages...). Computers: a PNG download.
+async function shareFiles(blobs, names, opts = {}) {
+  if (opts.download) return saveFiles(blobs, names);
+  const files = blobs.map((b, i) => new File([b], names[i], { type: 'image/png' }));
+  if (isTouch && canShareFiles && navigator.canShare({ files })) {
+    try { await navigator.share({ files, title: 'My Claude Wrapped', text: `My ${D.label} with Claude ✻` }); return; }
+    catch (err) { if (err && err.name === 'AbortError') return; }
+  }
+  if (isTouch && files.length === 1) { showSheet(blobs[0]); return; }
+  return saveFiles(blobs, names);
+}
+// A PNG download on every device (the last slide's buttons).
+async function saveFiles(blobs, names) {
   for (let i = 0; i < blobs.length; i++) { download(blobs[i], names[i]); if (blobs.length > 1) await new Promise((r) => setTimeout(r, 350)); }
   toast(blobs.length > 1 ? `Saved ${blobs.length} images` : 'Image saved');
 }
-async function shareSlide(i) { const blob = await toBlob(slideCanvas(i)); await shareFiles([blob], [fileName(i)]); }
-async function shareAll() {
+async function shareSlide(i, opts) { const blob = await toBlob(slideCanvas(i)); await shareFiles([blob], [fileName(i)], opts); }
+async function shareAll(opts) {
   toast('Preparing your slides…');
   const blobs = [], names = [];
   for (let i = 0; i < S.length; i++) { blobs.push(await toBlob(slideCanvas(i))); names.push(fileName(i)); }
-  await shareFiles(blobs, names);
+  await shareFiles(blobs, names, opts);
 }
 
 // ------------------------------------------------------------------ build DOM
@@ -807,7 +819,7 @@ const stage = document.getElementById('stage');
 const slidesEl = document.getElementById('slides');
 const barsEl = document.getElementById('bars');
 const topline = document.getElementById('topline');
-document.getElementById('shareLabel').textContent = 'Download';
+document.getElementById('shareLabel').textContent = isTouch ? 'Share' : 'Save';
 slidesEl.innerHTML = S.map((s) => {
   const bg = s.bgGrad ? `radial-gradient(120% 80% at 50% 0%, ${s.bgGrad[0]} 0%, ${s.bgGrad[1]} 45%, ${s.bgGrad[2]} 100%)` : s.bg;
   const inner = s.final ? finalHTML() : s.deco.map(decoHTML).join('') + s.blocks.map(blockHTML).join('') + (s.hint ? `<div class="hint">${s.hint}</div>` : '');
@@ -885,8 +897,8 @@ document.addEventListener('keydown', (e) => {
 slidesEl.addEventListener('click', async (e) => {
   const act = e.target.closest('[data-act]'); if (!act) return;
   const a = act.dataset.act;
-  if (a === 'share-card') shareSlide(S.length - 1);
-  else if (a === 'all') shareAll();
+  if (a === 'share-card') shareSlide(S.length - 1, { download: true });
+  else if (a === 'all') shareAll({ download: true });
   else if (a === 'replay') go(0);
   else if (a === 'copy-link') {
     try { await navigator.clipboard.writeText(D.shareUrl); toast('Link copied. Open it on your phone to share.'); }

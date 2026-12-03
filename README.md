@@ -6,7 +6,7 @@
 
 **[See the live demo →](https://aethernode42.github.io/token-wrapped/)** (sample data)
 
-It reads the session logs Claude Code already keeps on your machine, so there is nothing to sign into and nothing is uploaded. Install it as a plugin and it pops up by itself: right away with your year so far, and then **every year on December 3** with *"Here's your Claude Wrapped for the year 2026"*. Every slide downloads as a story-sized image, ready to post on Instagram.
+It reads the session logs Claude Code already keeps on your machine, so there is nothing to sign into and nothing is uploaded. Install it as a plugin and it pops up by itself: right away with your year so far, and then **every year on December 3** with *"Here's your Claude Wrapped for the year 2026"*. Every slide can be shared straight to Instagram or saved to your photos.
 
 ## Get your Wrapped
 
@@ -62,14 +62,14 @@ token-wrapped
 | `--summary` | Build quietly and print a short JSON summary (used by the plugin) |
 | `--no-ledger` | Read the logs directly, without the ledger |
 
-Controls in the story: tap or press **→** to skip ahead, **←** to go back, hold to pause, **P** to pause, **S** to download the current slide.
+Controls in the story: tap or press **→** to skip ahead, **←** to go back, hold to pause, **P** to pause, **S** to share the current slide.
 
 ## Share it
 
 Every slide is drawn as a 1080×1920 image, the size of an Instagram or TikTok story.
 
-- **On your phone:** tap **Download** on any slide, or **Download all slides** at the end, then post the images from your gallery or Files. To get your Wrapped onto your phone, use the link the pop-up and the CLI give you (it starts with `https://aethernode42.github.io/token-wrapped/#d=`), or tap it in the pop-up in the Claude mobile app.
-- **On a computer** (Claude desktop app, browser, terminal): the same buttons save PNGs to your Downloads folder.
+- **On your phone:** tap **Share** at the top of any slide and pick Instagram, or Save Image to put it in your gallery. On the last slide, **Download this card** and **Download all slides** save the images. To get your Wrapped onto your phone, use the link the pop-up and the CLI give you (it starts with `https://aethernode42.github.io/token-wrapped/#d=`), or tap it in the pop-up in the Claude mobile app.
+- **On a computer** (Claude desktop app, browser, terminal): **Save** downloads the slide as a PNG; **Download all slides** saves the set.
 
 The link carries your stats, compressed, after the `#`. Browsers never send that part to a server, so the page reads it on your device and nothing is stored anywhere. Anyone you give the link to can see those stats, so share the images and keep the link to yourself (or make it with `--private`).
 
@@ -94,7 +94,7 @@ Without the plugin, run `token-wrapped --sync` now and then (or keep `cleanupPer
 9. Prime time: a 24-hour clock of when you work and your busiest weekday
 10. What your usage would cost at API list prices, and how much prompt caching saved
 11. Your Claude personality, like *The Night Owl Builder* or *The Golden Hour Operator*
-12. A summary card, plus a Download button for every slide
+12. A summary card, plus Share and Download buttons for every slide
 
 ## How it works
 
