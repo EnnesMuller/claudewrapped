@@ -29,7 +29,7 @@ Inside Claude Code (terminal, desktop app or IDE), add the marketplace and insta
 /plugin install token-wrapped@token-wrapped
 ```
 
-That's it. Your Wrapped pops up in Claude Code right away (your year so far), and again every December 3 with the full year: a notification, a toast and a pane with your numbers, a **Play my Wrapped** button and a link that opens it on your phone.
+That's it. Your Wrapped pops up in Claude Code right away (your year so far), and again every December 3 with the full year: a notification, then a card in Claude's colors with your numbers, a **Play my Wrapped** button and a link for your phone.
 
 You can also make one any time:
 
@@ -37,7 +37,7 @@ You can also make one any time:
 /token-wrapped:wrapped
 ```
 
-You can pass the same options as the CLI, for example `/token-wrapped:wrapped --all --private`. `/wrapped-popup` brings the pop-up back.
+You can pass the same options as the CLI, for example `/token-wrapped:wrapped --all --private`. `/wrapped-popup` brings the card back, filling the window.
 
 ### Option 3: install the CLI globally
 
@@ -77,7 +77,7 @@ The link carries your stats, compressed, after the `#`. Browsers never send that
 
 The plugin keeps a small ledger of your usage in `~/.claude/token-wrapped/` (counts, timestamps, model and tool names, folder names; never your prompts or code). Claude Code deletes old session logs after 30 days, so without it a December Wrapped would only see one month. The ledger is topped up in the background each time a session starts and takes well under a second once it is built.
 
-From December 3 the next session pops up that year's Wrapped. If a session is already open it shows within the hour, and a week before the day the plugin books a notification with the Claude app so it reaches you on the 3rd. Missed December? It catches up in January.
+From December 3 the next session pops up that year's Wrapped. If a session is already open it shows within the hour, and a week before the day the plugin books a notification with the Claude app so it reaches you on the 3rd. Missed it? It waits: the card pops up the next time you open Claude Code anywhere (desktop app, terminal, IDE, or the Claude app on your phone connected to a session), however long after December 3 that is.
 
 Without the plugin, run `token-wrapped --sync` now and then (or keep `cleanupPeriodDays` high) to keep the year complete. `TOKEN_WRAPPED_HOME` moves the ledger, and `--no-ledger` reads the logs directly.
 
