@@ -4,11 +4,11 @@ const SUMMARY = {
   year: 2026, label: '2026', total: 21.8e9, totalPretty: '21.78B', output: 35e6, sessions: 123, activeDays: 97, activeHours: 338,
   cost: 8429.41, topModel: 'Opus 5.5', topTool: 'Bash', longestStreak: 16, persona: 'The Golden Hour Operator',
   firstDate: '2026-06-24', lastDate: '2026-12-03', htmlPath: '/home/me/claude-wrapped-2026.html',
-  fileUrl: 'file:///home/me/claude-wrapped-2026.html', shareUrl: 'https://aethernode42.github.io/token-wrapped/#d=abc',
+  fileUrl: 'file:///home/me/claude-wrapped-2026.html', shareUrl: 'https://musfaa.github.io/claudewrapped/#d=abc',
 }
 
 const PANE = {
-  plugin: 'token-wrapped',
+  plugin: 'claudewrapped',
   component: 'Pane',
   requestId: 'wrapped',
   props: { title: 'Claude Wrapped 2026', isFocused: true, bodyColumns: 80, placement: 'dock', scroll: { offset: 0, bodyRows: 30 }, view: {} },

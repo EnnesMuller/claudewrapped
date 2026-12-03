@@ -4,7 +4,7 @@
 
 ![Claude Wrapped preview](assets/preview.png)
 
-**[See the live demo →](https://aethernode42.github.io/token-wrapped/)** (sample data)
+**[See the live demo →](https://musfaa.github.io/claudewrapped/)** (sample data)
 
 It reads the session logs Claude Code already keeps on your machine, so there is nothing to sign into and nothing is uploaded. Install it as a plugin and it pops up by itself: right away with your year so far, and then **every year on December 3** with *"Here's your Claude Wrapped for the year 2026"*. Every slide can be shared straight to Instagram or saved to your photos.
 
@@ -15,7 +15,7 @@ You need [Node.js](https://nodejs.org) 18 or newer and some Claude Code history.
 ### Option 1: one command
 
 ```bash
-npx -y github:aethernode42/token-wrapped
+npx -y github:musfaa/claudewrapped
 ```
 
 Your Wrapped opens in the browser and is saved as `~/claude-wrapped-<year>.html`.
@@ -25,8 +25,8 @@ Your Wrapped opens in the browser and is saved as `~/claude-wrapped-<year>.html`
 Inside Claude Code (terminal, desktop app or IDE), add the marketplace and install the plugin:
 
 ```
-/plugin marketplace add aethernode42/token-wrapped
-/plugin install token-wrapped@token-wrapped
+/plugin marketplace add musfaa/claudewrapped
+/plugin install claudewrapped@claudewrapped
 ```
 
 That's it. Your Wrapped pops up in Claude Code right away (your year so far), and again every December 3 with the full year: a notification, then a card in Claude's colors with your numbers, a **Play my Wrapped** button and a link for your phone.
@@ -34,16 +34,16 @@ That's it. Your Wrapped pops up in Claude Code right away (your year so far), an
 You can also make one any time:
 
 ```
-/token-wrapped:wrapped
+/claudewrapped:wrapped
 ```
 
-You can pass the same options as the CLI, for example `/token-wrapped:wrapped --all --private`. `/wrapped-popup` brings the card back, filling the window.
+You can pass the same options as the CLI, for example `/claudewrapped:wrapped --all --private`. `/wrapped-popup` brings the card back, filling the window.
 
 ### Option 3: install the CLI globally
 
 ```bash
-npm install -g github:aethernode42/token-wrapped
-token-wrapped
+npm install -g github:musfaa/claudewrapped
+claudewrapped
 ```
 
 ## Options
@@ -68,18 +68,18 @@ Controls in the story: tap or press **→** to skip ahead, **←** to go back, h
 
 Every slide is drawn as a 1080×1920 image, the size of an Instagram or TikTok story.
 
-- **On your phone:** tap **Share** at the top of any slide and pick Instagram, or Save Image to put it in your gallery. On the last slide, **Download this card** and **Download all slides** save the images. To get your Wrapped onto your phone, use the link the pop-up and the CLI give you (it starts with `https://aethernode42.github.io/token-wrapped/#d=`), or tap it in the pop-up in the Claude mobile app.
+- **On your phone:** tap **Share** at the top of any slide and pick Instagram, or Save Image to put it in your gallery. On the last slide, **Download this card** and **Download all slides** save the images. To get your Wrapped onto your phone, use the link the pop-up and the CLI give you (it starts with `https://musfaa.github.io/claudewrapped/#d=`), or tap it in the pop-up in the Claude mobile app.
 - **On a computer** (Claude desktop app, browser, terminal): **Save** downloads the slide as a PNG; **Download all slides** saves the set.
 
 The link carries your stats, compressed, after the `#`. Browsers never send that part to a server, so the page reads it on your device and nothing is stored anywhere. Anyone you give the link to can see those stats, so share the images and keep the link to yourself (or make it with `--private`).
 
 ## Every December 3
 
-The plugin keeps a small ledger of your usage in `~/.claude/token-wrapped/` (counts, timestamps, model and tool names, folder names; never your prompts or code). Claude Code deletes old session logs after 30 days, so without it a December Wrapped would only see one month. The ledger is topped up in the background each time a session starts and takes well under a second once it is built.
+The plugin keeps a small ledger of your usage in `~/.claude/claudewrapped/` (counts, timestamps, model and tool names, folder names; never your prompts or code). Claude Code deletes old session logs after 30 days, so without it a December Wrapped would only see one month. The ledger is topped up in the background each time a session starts and takes well under a second once it is built.
 
 From December 3 the next session pops up that year's Wrapped. If a session is already open it shows within the hour, and a week before the day the plugin books a notification with the Claude app so it reaches you on the 3rd. Missed it? It waits: the card pops up the next time you open Claude Code anywhere (desktop app, terminal, IDE, or the Claude app on your phone connected to a session), however long after December 3 that is.
 
-Without the plugin, run `token-wrapped --sync` now and then (or keep `cleanupPeriodDays` high) to keep the year complete. `TOKEN_WRAPPED_HOME` moves the ledger, and `--no-ledger` reads the logs directly.
+Without the plugin, run `claudewrapped --sync` now and then (or keep `cleanupPeriodDays` high) to keep the year complete. `CLAUDEWRAPPED_HOME` moves the ledger, and `--no-ledger` reads the logs directly.
 
 ## What's in it
 
@@ -100,7 +100,7 @@ Without the plugin, run `token-wrapped --sync` now and then (or keep `cleanupPer
 
 Claude Code writes every session to `~/.claude/projects/<project>/<session>.jsonl` (and `~/.config/claude/projects` on some Linux setups, or wherever `CLAUDE_CONFIG_DIR` points). Each assistant reply carries a `usage` block with input, output, cache-write and cache-read token counts plus the model name.
 
-`token-wrapped` streams those files, removes the duplicate entries that resumed sessions copy over, and adds everything up. Subagent sessions count toward your tokens and tools. Active time is the time between replies within a session, with any gap longer than 10 minutes capped, so a session left open overnight doesn't count as eight hours of work.
+`claudewrapped` streams those files, removes the duplicate entries that resumed sessions copy over, and adds everything up. Subagent sessions count toward your tokens and tools. Active time is the time between replies within a session, with any gap longer than 10 minutes capped, so a session left open overnight doesn't count as eight hours of work.
 
 Costs use Anthropic's public per-token prices for each model, including the cache write and cache read rates. If you're on a Pro or Max plan you didn't pay this; think of it as the value of what you used.
 
@@ -116,7 +116,7 @@ Costs use Anthropic's public per-token prices for each model, including the cach
 
 Ideas for new slides, better personalities or fixes are welcome. There are no dependencies:
 
-- `bin/token-wrapped`: reads the logs, keeps the ledger and computes the stats
+- `bin/claudewrapped`: reads the logs, keeps the ledger and computes the stats
 - `docs/index.html`: the story page and its image export (also the live demo, with sample data when no stats are injected)
 - `hooks/register.tsx`: the plugin's pop-up (a Claude Code mod), tested in `tests/` with `claude plugin test .`
 
@@ -124,4 +124,4 @@ Open `docs/index.html?slide=5&still` to jump to a slide and freeze it while you 
 
 ## License
 
-MIT. Claude Wrapped (token-wrapped) is an unofficial fan project and is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
+MIT. Claude Wrapped (claudewrapped) is an unofficial fan project and is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.

@@ -49,7 +49,7 @@ const shownKey = (c: Current) => (c.mode === 'yearly' ? `shown-${c.summary.year}
 let busy = false
 
 function cli($: EngineInterface, args: string[]) {
-  return $.process.run(['node', `${$.plugin.root}/bin/token-wrapped`, ...args], {
+  return $.process.run(['node', `${$.plugin.root}/bin/claudewrapped`, ...args], {
     timeoutMs: 600_000,
   })
 }
@@ -58,7 +58,7 @@ async function build($: EngineInterface, year: number): Promise<Summary | null> 
   const ran = await cli($, ['--summary', '--year', String(year)])
   const line = ran.stdout.trim().split('\n').pop() ?? ''
   if (ran.exitCode !== 0 || !line.startsWith('{')) {
-    $.ui.log(`token-wrapped: could not build ${year} (${(ran.stderr || line).slice(0, 200)})`)
+    $.ui.log(`claudewrapped: could not build ${year} (${(ran.stderr || line).slice(0, 200)})`)
     return null
   }
   const s = JSON.parse(line) as Summary
@@ -151,7 +151,7 @@ async function check($: EngineInterface) {
 
     await cli($, ['--sync'])
   } catch (err) {
-    $.ui.log(`token-wrapped: ${String(err).slice(0, 200)}`)
+    $.ui.log(`claudewrapped: ${String(err).slice(0, 200)}`)
   } finally {
     busy = false
   }
@@ -248,7 +248,7 @@ export const register: Register = on => {
     const graphic = e.surface === 'desktop' || e.surface === 'mobile'
     const Svg = graphic ? ($.ui.resolve(e) as unknown as { Svg: (p: { source: string; alt: string }) => unknown }).Svg : null
     const play = () =>
-      $.process.run(['node', `${$.plugin.root}/bin/token-wrapped`, '--show', s.htmlPath]).then(() => undefined)
+      $.process.run(['node', `${$.plugin.root}/bin/claudewrapped`, '--show', s.htmlPath]).then(() => undefined)
     const copy = (press: { surface: Parameters<typeof $.ui.copy>[0]['surface'] }) =>
       $.ui.copy({ text: s.shareUrl, surface: press.surface }).then(() => undefined)
     const close = () => $.ui.close({ id: PANE })

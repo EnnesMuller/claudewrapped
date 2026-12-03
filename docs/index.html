@@ -158,7 +158,7 @@
 </svg>
 
 <script>
-// Stats injected by the token-wrapped CLI. When empty, the page reads a #d= link, else shows demo data.
+// Stats injected by the claudewrapped CLI. When empty, the page reads a #d= link, else shows demo data.
 const INJECTED = /*__WRAPPED_DATA__*/null;
 </script>
 <script>
@@ -168,7 +168,7 @@ const INJECTED = /*__WRAPPED_DATA__*/null;
 // ------------------------------------------------------------------ palette (shared by HTML and canvas)
 const C = { ink: '#141413', ink2: '#3d3d3a', ivory: '#faf9f5', paper: '#f0eee6', clay: '#d97757', clayDeep: '#c6613f', kraft: '#d4a27f',
   manilla: '#ebdbbc', olive: '#788c5d', sky: '#6a9bcc', heather: '#cbcadb', fig: '#c46686' };
-const SHARE_BASE = 'https://aethernode42.github.io/token-wrapped/';
+const SHARE_BASE = 'https://musfaa.github.io/claudewrapped/';
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const FONT = { serif: css('--serif'), sans: css('--sans'), mono: css('--mono') };
 
@@ -517,7 +517,7 @@ function finalHTML() {
     <button class="btn ghost" data-act="replay">Replay</button>
   </div>
   ${link ? `<div class="cta gap-s rise final-zone" style="--d:.5"><button class="btn ghost" data-act="copy-link">Copy link to open on your phone</button></div>` : ''}
-  <p class="small gap-m rise final-zone" style="--d:.6;text-align:center">${D.shared ? 'Opened from your private link. ' : ''}Your stats never touched a server. Unofficial fan project. Make your own at<br><a href="https://github.com/aethernode42/token-wrapped" target="_blank" rel="noopener"><b>github.com/aethernode42/token-wrapped</b></a></p>`;
+  <p class="small gap-m rise final-zone" style="--d:.6;text-align:center">${D.shared ? 'Opened from your private link. ' : ''}Your stats never touched a server. Unofficial fan project. Make your own at<br><a href="https://github.com/musfaa/claudewrapped" target="_blank" rel="noopener"><b>github.com/musfaa/claudewrapped</b></a></p>`;
 }
 
 // ------------------------------------------------------------------ canvas renderer (1080x1920 story images)
@@ -725,7 +725,7 @@ function drawSlide(ctx, s) {
   // brand mark, like a story's header, and a footer for whoever sees the post
   drawSpark(ctx, 4 * CQW + 2.2 * CQW, 4.6 * CQH, 4.4 * CQW, s.bar || s.fg);
   ctx.fillStyle = s.fg; ctx.font = `600 ${3.1 * CQW}px ${FONT.sans}`; ctx.fillText(`Claude Wrapped ${D.label === 'All time' ? '' : D.label}`.trim(), 10 * CQW, 4.6 * CQH + 1.1 * CQW);
-  ctx.globalAlpha = 0.55; ctx.font = `500 ${2.5 * CQW}px ${FONT.sans}`; ctx.textAlign = 'right'; ctx.fillText('github.com/aethernode42/token-wrapped', W - 4 * CQW, H - 3 * CQH); ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+  ctx.globalAlpha = 0.55; ctx.font = `500 ${2.5 * CQW}px ${FONT.sans}`; ctx.textAlign = 'right'; ctx.fillText('github.com/musfaa/claudewrapped', W - 4 * CQW, H - 3 * CQH); ctx.textAlign = 'left'; ctx.globalAlpha = 1;
 }
 function fitText(ctx, text, maxW, size, weight, family) {
   let s = size;

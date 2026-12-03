@@ -1,10 +1,10 @@
 {
-  "name": "token-wrapped",
-  "version": "1.2.2",
+  "name": "claudewrapped",
+  "version": "1.3.0",
   "description": "Your year with Claude Code, wrapped. A Spotify-Wrapped-style story of your tokens, models, projects and habits, built from your local logs.",
-  "author": { "name": "aethernode42", "url": "https://github.com/aethernode42" },
-  "homepage": "https://github.com/aethernode42/token-wrapped",
-  "repository": "https://github.com/aethernode42/token-wrapped",
+  "author": { "name": "musfaa", "url": "https://github.com/musfaa" },
+  "homepage": "https://github.com/musfaa/claudewrapped",
+  "repository": "https://github.com/musfaa/claudewrapped",
   "license": "MIT",
   "keywords": ["wrapped", "usage", "tokens", "stats", "fun"]
 }

@@ -1,9 +1,9 @@
 {
-  "name": "token-wrapped",
-  "version": "1.2.2",
+  "name": "claudewrapped",
+  "version": "1.3.0",
   "description": "Your year with Claude Code, wrapped. A Spotify-Wrapped-style story of your tokens, models, projects and habits, built from your local Claude Code logs.",
   "bin": {
-    "token-wrapped": "bin/token-wrapped"
+    "claudewrapped": "bin/claudewrapped"
   },
   "files": [
     "bin/",
@@ -18,6 +18,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aethernode42/token-wrapped.git"
+    "url": "git+https://github.com/musfaa/claudewrapped.git"
   }
 }

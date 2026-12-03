@@ -1,19 +1,19 @@
 ---
 description: Generate your Claude Wrapped, a Spotify-Wrapped-style recap of your Claude Code usage
 argument-hint: "[year] [--all] [--private] [--name \"Your Name\"]"
-allowed-tools: Bash(token-wrapped:*), Bash(npx:*), Bash(node:*)
+allowed-tools: Bash(claudewrapped:*), Bash(npx:*), Bash(node:*)
 ---
 
 Generate the user's Claude Wrapped by running this with the Bash tool:
 
 ```
-token-wrapped $ARGUMENTS
+claudewrapped $ARGUMENTS
 ```
 
-If `token-wrapped` is not found on the PATH, run this instead:
+If `claudewrapped` is not found on the PATH, run this instead:
 
 ```
-npx -y github:aethernode42/token-wrapped $ARGUMENTS
+npx -y github:musfaa/claudewrapped $ARGUMENTS
 ```
 
 It scans the local Claude Code logs, writes a self-contained HTML story and opens it in the browser. It can take up to a minute on large histories, so give the command a timeout of at least 5 minutes.

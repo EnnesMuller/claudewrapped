@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * token-wrapped: a Spotify-Wrapped-style recap of your Claude Code usage.
+ * claudewrapped: a Spotify-Wrapped-style recap of your Claude Code usage.
  *
  * Reads the session logs Claude Code keeps on your machine
  * (~/.claude/projects/<project>/<session>.jsonl), crunches them into a
@@ -50,10 +50,10 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`token-wrapped v${VERSION}
+  console.log(`claudewrapped v${VERSION}
 Your year with Claude Code, wrapped.
 
-Usage: token-wrapped [year] [options]
+Usage: claudewrapped [year] [options]
 
 Options:
   --year, -y <YYYY>   Year to wrap (default: current year)
@@ -71,7 +71,7 @@ Options:
 
 The ledger (${homeDir()}) keeps your usage
 after Claude Code deletes old logs, so each year's Wrapped stays complete.
-Set TOKEN_WRAPPED_HOME to keep it somewhere else.
+Set CLAUDEWRAPPED_HOME to keep it somewhere else.
 `);
 }
 
@@ -178,13 +178,13 @@ function forEachLine(file, onLine) {
 // Claude Code deletes session logs after 30 days by default, so a December
 // Wrapped built from the logs alone would only see one month. Each run (and
 // the plugin, at the start of every session) copies new usage records into
-// ~/.claude/token-wrapped/ledger/<year>.jsonl and remembers how far it read
+// ~/.claude/claudewrapped/ledger/<year>.jsonl and remembers how far it read
 // each log, so the yearly Wrapped stays complete and later runs are quick.
 // Only counts, timestamps, model and tool names and the folder name are kept.
 // ---------------------------------------------------------------------------
 const LEDGER_VERSION = 1;
 function homeDir() {
-  return path.resolve(process.env.TOKEN_WRAPPED_HOME || path.join(os.homedir(), '.claude', 'token-wrapped'));
+  return path.resolve(process.env.CLAUDEWRAPPED_HOME || path.join(os.homedir(), '.claude', 'claudewrapped'));
 }
 
 function readJSON(file, fallback) {
@@ -539,7 +539,7 @@ function persona(D) {
 
 // A link that opens this Wrapped on any device (for sharing from a phone).
 // The stats ride in the #fragment, which browsers never send to the server.
-const SHARE_BASE = 'https://aethernode42.github.io/token-wrapped/';
+const SHARE_BASE = 'https://musfaa.github.io/claudewrapped/';
 function shareUrl(D) {
   const zlib = require('zlib');
   const T = D.totals;
