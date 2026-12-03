@@ -3,8 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Claude Wrapped</title>
-<meta name="description" content="Your year with Claude Code, wrapped: tokens, models, projects and habits.">
+<title>Claude Wrapped: Spotify Wrapped for Claude Code</title>
+<meta name="description" content="Claude Wrapped is a free, open-source Spotify-Wrapped-style recap of your year with Claude Code: total tokens, top models, projects, tools, streaks and your Claude personality. Runs locally.">
+<link rel="canonical" href="https://musfaa.github.io/claudewrapped/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Claude Wrapped",
+  "alternateName": ["Claude Code Wrapped", "claudewrapped", "Spotify Wrapped for Claude"],
+  "description": "A free, open-source Spotify-Wrapped-style year in review for Claude Code. It reads the session logs Claude Code keeps on your computer and turns them into shareable story slides: total tokens, top models, projects, tools, streaks, API-price value and your Claude personality.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "url": "https://musfaa.github.io/claudewrapped/",
+  "downloadUrl": "https://github.com/musfaa/claudewrapped",
+  "installUrl": "https://github.com/musfaa/claudewrapped#get-your-wrapped",
+  "image": "https://musfaa.github.io/claudewrapped/og.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "musfaa", "url": "https://github.com/musfaa" },
+  "sameAs": ["https://github.com/musfaa/claudewrapped"]
+}
+</script>
 <meta name="theme-color" content="#141413">
 <meta property="og:title" content="Claude Wrapped: your year with Claude Code">
 <meta property="og:description" content="Tokens, models, projects, streaks and your Claude personality, as story slides you can share. Runs on your machine.">
@@ -142,6 +163,12 @@
 </style>
 </head>
 <body>
+<noscript><div style="max-width:640px;padding:32px;color:#faf9f5;font:16px/1.6 system-ui,sans-serif">
+  <h1>Claude Wrapped: Spotify Wrapped for Claude Code</h1>
+  <p>Claude Wrapped is a free, open-source recap of your year with Claude Code, in the style of Spotify Wrapped: total tokens, top models, projects and tools, your busiest day, longest streak, API-price value and your Claude personality. It reads the logs Claude Code keeps on your computer, so nothing is uploaded. Turn on JavaScript to play the demo story.</p>
+  <p>Get yours: <code>npx -y github:musfaa/claudewrapped</code></p>
+  <p><a href="about/" style="color:#d97757">What is Claude Wrapped? (guide and FAQ)</a> · <a href="https://github.com/musfaa/claudewrapped" style="color:#d97757">Source code on GitHub</a></p>
+</div></noscript>
 <main class="stage" id="stage" aria-live="polite">
   <div class="bars" id="bars"></div>
   <div class="topline" id="topline">

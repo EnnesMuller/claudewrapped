@@ -4,7 +4,7 @@
 
 <p align="center"><img src="assets/demo.gif" width="300" alt="Claude Wrapped story slides playing one after another"></p>
 
-<p align="center"><b><a href="https://musfaa.github.io/claudewrapped/">See the live demo →</a></b> (sample data)</p>
+<p align="center"><b><a href="https://musfaa.github.io/claudewrapped/">See the live demo →</a></b> (sample data) · <a href="https://musfaa.github.io/claudewrapped/about/">Guide and FAQ</a></p>
 
 ```bash
 npx -y github:musfaa/claudewrapped

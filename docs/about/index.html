@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is Claude Wrapped? Spotify Wrapped for Claude Code, explained</title>
+<meta name="description" content="Claude Wrapped is a free, open-source Spotify-Wrapped-style year in review for Claude Code. How to get it, what it shows, how it keeps your data private, and answers to common questions.">
+<link rel="canonical" href="https://musfaa.github.io/claudewrapped/about/">
+<meta name="theme-color" content="#141413">
+<meta property="og:title" content="What is Claude Wrapped? Spotify Wrapped for Claude Code">
+<meta property="og:description" content="A free, open-source year in review for Claude Code: tokens, models, projects, streaks and your Claude personality, as story slides you can share.">
+<meta property="og:image" content="https://musfaa.github.io/claudewrapped/og.png">
+<meta property="og:url" content="https://musfaa.github.io/claudewrapped/about/">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Ccircle r='40' fill='%23D97757'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is Claude Wrapped?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Claude Wrapped is a free, open-source year in review for Claude Code, in the style of Spotify Wrapped. It reads the session logs Claude Code keeps on your computer and turns them into story slides: total tokens, top models, projects and tools, your busiest day, longest streak, what your usage would cost at API prices, and your Claude personality." } },
+    { "@type": "Question", "name": "Is there a Spotify Wrapped for Claude?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Anthropic does not make an official one. Claude Wrapped is an unofficial, open-source tool that gives Claude Code users a Spotify-Wrapped-style recap. Run npx -y github:musfaa/claudewrapped, or install it as a Claude Code plugin and it pops up by itself every December 3." } },
+    { "@type": "Question", "name": "How do I see my Claude Code token usage for the whole year?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Run npx -y github:musfaa/claudewrapped with Node.js 18 or newer. It adds up the usage blocks in your Claude Code logs (input, output, cache writes and cache reads, per model) and opens your Wrapped in the browser. Claude Code deletes logs after 30 days by default, so install the plugin, which keeps a small usage ledger, or raise cleanupPeriodDays to keep the full year." } },
+    { "@type": "Question", "name": "Is Claude Wrapped safe? Does it upload my code?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It only reads files on your computer and makes no network requests. The ledger stores counts, timestamps, model and tool names and folder names, never your prompts or code. The page it writes loads nothing from the internet. Use --private to replace project names before you share screenshots." } },
+    { "@type": "Question", "name": "When does Claude Wrapped come out?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Any time you run it. With the Claude Code plugin installed, your Wrapped also pops up by itself every year on December 3. If you miss it, it waits and opens the next time you open Claude Code." } },
+    { "@type": "Question", "name": "Does Claude Wrapped include my claude.ai chats?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Only Claude Code usage is counted, because chats on claude.ai and the Claude mobile apps do not leave logs on your computer." } },
+    { "@type": "Question", "name": "Can I share my Claude Wrapped on Instagram?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every slide is drawn as a 1080 by 1920 image, the size of an Instagram or TikTok story. On a phone, tap Share at the top of any slide and pick Instagram or Save Image. On a computer, Save downloads the slide as a PNG." } },
+    { "@type": "Question", "name": "Is Claude Wrapped made by Anthropic?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It is an unofficial fan project under the MIT license and is not affiliated with or endorsed by Anthropic." } }
+  ]
+}
+</script>
+<style>
+  :root { --ink: #141413; --ivory: #faf9f5; --clay: #d97757; --muted: #5e5d59; --line: #e3dfd3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ivory); color: var(--ink); font: 18px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background: var(--ink); color: var(--ivory); padding: 64px 24px 56px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header .eyebrow { color: var(--clay); font-weight: 700; letter-spacing: .14em; font-size: 14px; text-transform: uppercase; }
+  h1 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400; font-size: clamp(38px, 6vw, 60px); line-height: 1.05; margin: 14px 0 18px; }
+  h1 em { color: var(--clay); }
+  header p { color: #d9d6cc; font-size: 20px; margin: 0; }
+  main { padding: 40px 24px 72px; }
+  h2 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400; font-size: 32px; margin: 48px 0 12px; }
+  h3 { font-size: 19px; margin: 28px 0 6px; }
+  a { color: #b5532f; }
+  pre { background: var(--ink); color: var(--ivory); padding: 14px 18px; border-radius: 10px; overflow-x: auto; font: 15px/1.5 ui-monospace, Consolas, monospace; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+  li { margin: 4px 0; }
+  .cta { display: inline-block; margin-top: 26px; background: var(--clay); color: var(--ink); text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px; }
+  .cta.ghost { background: transparent; color: var(--ivory); border: 1px solid #55534d; margin-left: 8px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; padding: 24px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Claude Wrapped</div>
+  <h1>Spotify Wrapped, but for <em>Claude Code</em></h1>
+  <p>Claude Wrapped is a free, open-source year in review for Claude Code. It turns the logs already on your computer into story slides you can share: your total tokens, top models, projects and tools, busiest day, longest streak, what your year would cost at API prices, and your Claude personality.</p>
+  <a class="cta" href="../">Play the demo</a><a class="cta ghost" href="https://github.com/musfaa/claudewrapped">View on GitHub</a>
+</div></header>
+
+<main><div class="wrap">
+  <h2>Get your Claude Wrapped</h2>
+  <p>You need <a href="https://nodejs.org">Node.js</a> 18 or newer and some Claude Code history. One command makes your Wrapped and opens it in the browser:</p>
+  <pre>npx -y github:musfaa/claudewrapped</pre>
+  <p>Or install it as a Claude Code plugin. It pops up right away with your year so far, and again every December 3 with the full year:</p>
+  <pre>/plugin marketplace add musfaa/claudewrapped
+/plugin install claudewrapped@claudewrapped</pre>
+  <p>After that, <code>/claudewrapped:wrapped</code> makes a new one any time. It works in the terminal, the Claude desktop app, IDEs, and on your phone through the Claude app.</p>
+
+  <h2>What's in your Wrapped</h2>
+  <ol>
+    <li>Total tokens, with how long it would take to read them aloud</li>
+    <li>Where the tokens went: cache reads, cache writes, output and fresh input</li>
+    <li>How much Claude wrote for you, in novels</li>
+    <li>Hours together and a year-long activity heatmap</li>
+    <li>Longest streak, biggest day and your marathon session</li>
+    <li>Your top model and the full model lineup</li>
+    <li>Your top projects and most-used tools</li>
+    <li>Prime time: when in the day and week you work with Claude</li>
+    <li>What your usage would cost at API list prices, and what prompt caching saved</li>
+    <li>Your Claude personality, like <em>The Night Owl Builder</em> or <em>The Golden Hour Operator</em></li>
+    <li>A summary card made for sharing</li>
+  </ol>
+
+  <h2>How it works</h2>
+  <p>Claude Code saves every session as a <code>.jsonl</code> file under <code>~/.claude/projects</code>. Each reply carries a usage block with input, output, cache-write and cache-read token counts and the model name. Claude Wrapped adds those up, removes the duplicates that resumed sessions copy over, and counts active time with long idle gaps capped, so a session left open overnight doesn't count as a night of work. Costs use Anthropic's public per-token prices; if you're on a Pro or Max plan, read it as the value of what you used.</p>
+  <p>Claude Code deletes logs older than 30 days by default. The plugin keeps a small ledger in <code>~/.claude/claudewrapped</code> (counts, timestamps, model and tool names, folder names; never prompts or code) so your December Wrapped covers the whole year.</p>
+
+  <h2>Questions</h2>
+  <h3>Is there a Spotify Wrapped for Claude?</h3>
+  <p>Anthropic doesn't make an official one. Claude Wrapped is an unofficial, open-source tool that gives Claude Code users a Spotify-Wrapped-style recap, and with the plugin it arrives by itself every December 3.</p>
+  <h3>How do I see my Claude Code token usage for the whole year?</h3>
+  <p>Run <code>npx -y github:musfaa/claudewrapped</code>. To keep more than the last 30 days, install the plugin or raise <code>cleanupPeriodDays</code> in <code>~/.claude/settings.json</code>.</p>
+  <h3>Is it safe? Does it upload my code?</h3>
+  <p>It only reads files on your computer and makes no network requests, and the page it writes loads nothing from the internet. Run it with <code>--private</code> to replace project names before you share screenshots.</p>
+  <h3>When does Claude Wrapped come out?</h3>
+  <p>Any time you run it. With the plugin, it also pops up every December 3, and if you miss the day it waits for the next time you open Claude Code.</p>
+  <h3>Does it include my claude.ai chats?</h3>
+  <p>No. Chats on claude.ai and in the Claude mobile apps don't leave logs on your computer, so only Claude Code usage is counted.</p>
+  <h3>Can I share it on Instagram?</h3>
+  <p>Yes. Every slide is a 1080×1920 story image. On a phone, tap Share at the top of a slide and pick Instagram or Save Image. Tag it <strong>#ClaudeWrapped</strong>.</p>
+  <h3>Is it made by Anthropic?</h3>
+  <p>No. It's an unofficial fan project under the MIT license, not affiliated with or endorsed by Anthropic.</p>
+</div></main>
+
+<footer><div class="wrap">Claude Wrapped is open source on <a href="https://github.com/musfaa/claudewrapped">GitHub</a> (MIT). Claude is a trademark of Anthropic.</div></footer>
+</body>
+</html>
