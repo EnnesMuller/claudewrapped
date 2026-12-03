@@ -1,6 +1,6 @@
 {
   "name": "token-wrapped",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Your year with Claude Code, wrapped. A Spotify-Wrapped-style story of your tokens, models, projects and habits, built from your local Claude Code logs.",
   "bin": {
     "token-wrapped": "bin/token-wrapped"

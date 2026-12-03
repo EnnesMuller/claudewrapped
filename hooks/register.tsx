@@ -6,7 +6,7 @@
 // - Right after install, and every year from December 3, builds that year's
 //   Wrapped and pops it up as a card: a notification, then a dialog with the
 //   headline numbers, a button that plays the story, and a link that opens it
-//   on a phone, where each slide shares to Instagram or saves to Photos.
+//   on a phone, where each slide downloads as a story-sized image to post.
 // - A Wrapped nobody has seen yet stays ready: it pops up the next time any
 //   Claude Code surface opens (desktop, terminal, IDE, or the phone attaching),
 //   however long after December 3 that is, until the next year's replaces it.
@@ -293,7 +293,7 @@ export const register: Register = on => {
               </Button>
             )}
             {phone ? (
-              <Link href={s.shareUrl}>Open and share to Instagram</Link>
+              <Link href={s.shareUrl}>Open my Wrapped</Link>
             ) : (
               <Button key="copy" variant="secondary" onPress={copy}>
                 Copy link for my phone
@@ -305,8 +305,8 @@ export const register: Register = on => {
           </Box>
           <Text dimColor>
             {phone
-              ? 'Each slide has a Share button: pick Instagram, or Save Image for your gallery.'
-              : 'On your phone every slide shares to Instagram or saves to Photos. Your stats stay on your devices.'}
+              ? 'Each slide has a Download button: post the images to Instagram from your gallery.'
+              : 'Every slide downloads as a story-sized image, ready for Instagram. Your stats stay on your devices.'}
           </Text>
         </Box>
       </Box>
