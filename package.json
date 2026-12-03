@@ -1,0 +1,23 @@
+{
+  "name": "token-wrapped",
+  "version": "1.0.0",
+  "description": "Your year with Claude Code, wrapped. A Spotify-Wrapped-style story of your tokens, models, projects and habits, built from your local Claude Code logs.",
+  "bin": {
+    "token-wrapped": "bin/token-wrapped"
+  },
+  "files": [
+    "bin/",
+    "docs/index.html",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["claude", "claude-code", "wrapped", "tokens", "usage", "anthropic", "stats"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aethernode42/token-wrapped.git"
+  }
+}

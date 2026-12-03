@@ -1,0 +1,16 @@
+{
+  "name": "token-wrapped",
+  "owner": { "name": "aethernode42", "url": "https://github.com/aethernode42" },
+  "metadata": {
+    "description": "Claude Wrapped: a Spotify-Wrapped-style recap of your Claude Code usage."
+  },
+  "plugins": [
+    {
+      "name": "token-wrapped",
+      "source": "./",
+      "description": "Your year with Claude Code, wrapped: total tokens, top models, projects, tools, streaks and your Claude personality.",
+      "version": "1.0.0",
+      "category": "fun"
+    }
+  ]
+}
