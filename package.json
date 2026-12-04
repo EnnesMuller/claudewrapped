@@ -1,6 +1,6 @@
 {
   "name": "@musfaa/claudewrapped",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Claude Wrapped: Spotify Wrapped for Claude Code. A year-in-review story of your tokens, models, projects, streaks and Claude personality, built from your local Claude Code logs.",
   "keywords": [
     "claude",

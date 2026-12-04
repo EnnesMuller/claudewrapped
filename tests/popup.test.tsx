@@ -159,6 +159,53 @@ test("right after install it shows the year so far, and never last year's", asyn
   expect(seen.runs.some((a) => a.includes('--summary') && a.includes('2025'))).toBe(false)
 })
 
+test('installed in December, it pops up once and every later session stays quiet', async ($, on) => {
+  const clock = mock.clock(on, { now: at(2026, 11, 3) })
+  mock.store(on, {})
+  const seen = engine(on)
+
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  await clock.advance(2000)
+  expect(seen.opens.length).toBe(1)
+  expect(seen.notes.length).toBe(1)
+
+  // New chats, phone attaching, and the hourly check over the next day.
+  for (let i = 0; i < 3; i++) {
+    await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+    await $.session.attach({ surface: 'mobile', clientId: `mobile:${i}` })
+    await clock.advance(2000)
+  }
+  await clock.advance(24 * 60 * 60 * 1000)
+  expect(seen.opens.length).toBe(1)
+  expect(seen.notes.length).toBe(1)
+})
+
+test('a store from 1.3.0 that saw this year but never set welcomed stays quiet', async ($, on) => {
+  const clock = mock.clock(on, { now: at(2026, 11, 4) })
+  mock.store(on, { since: 2026, pending: false, 'shown-2026': true })
+  const seen = engine(on)
+
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  await clock.advance(2000)
+  expect(seen.opens).toEqual([])
+  expect(seen.notes).toEqual([])
+  expect(seen.runs.some((a) => a.includes('--sync'))).toBe(true)
+})
+
+test('next December 3 it pops up the new year once', async ($, on) => {
+  const clock = mock.clock(on, { now: at(2027, 11, 3) })
+  mock.store(on, { welcomed: true, since: 2026, 'shown-2026': true })
+  const seen = engine(on)
+
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  await clock.advance(2000)
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await clock.advance(2000)
+  expect(seen.runs.some((a) => a.includes('--summary') && a.includes('2027'))).toBe(true)
+  expect(seen.opens.length).toBe(1)
+  expect(seen.notes[0]?.text).toContain('for the year 2027')
+})
+
 test('/wrapped-popup opens the card again after it was seen', async ($, on) => {
   mock.clock(on, { now: at(2026, 11, 5) })
   mock.store(on, { welcomed: true, since: 2026, 'shown-2026': true })

@@ -117,16 +117,20 @@ async function check($: EngineInterface) {
     const year = now.getFullYear()
 
     if (!(await $.store.get('welcomed'))) {
-      // First run after install: show what there is, and count Wrappeds from here.
-      const inSeason = dueYear(now) === year
-      await $.store.set('since', year)
-      const s = await build($, year)
-      if (s) return await popUp($, s, inSeason ? 'yearly' : 'welcome')
-      await $.store.set('welcomed', true) // no usage yet: nothing to show
-      return
+      // First run after install: count Wrappeds from this year, and mark it at
+      // once so later sessions never take this path again.
+      await $.store.set('welcomed', true)
+      if ((await $.store.get('since')) === undefined) await $.store.set('since', year)
+      // Outside December, show the year so far. In December, the yearly check
+      // below shows this year's Wrapped, once.
+      if (dueYear(now) !== year) {
+        const s = await build($, year)
+        if (s) return await popUp($, s, 'welcome')
+      }
     }
 
     // The latest December 3 that has passed, if its Wrapped was never seen.
+    // Each year's pops up once: seen, it stays closed until next December 3.
     const due = dueYear(now)
     const since = ((await $.store.get('since')) as number | undefined) ?? due
     if (due >= since && !(await $.store.get(`shown-${due}`))) {
@@ -134,11 +138,15 @@ async function check($: EngineInterface) {
       if (s) return await popUp($, s, 'yearly')
     }
 
-    // Book December 3's notification once we are within a week of it.
+    // Book December 3's notification once we are within a week of it, unless
+    // this year's Wrapped was already seen.
     const dec3 = new Date(year, 11, 3, 10, 0, 0).getTime()
     const until = dec3 - now.getTime()
     const booked = `booked-${year}`
-    if (until > 0 && until < 7 * 24 * HOUR && !(await $.store.get(booked))) {
+    if (
+      until > 0 && until < 7 * 24 * HOUR &&
+      !(await $.store.get(booked)) && !(await $.store.get(`shown-${year}`))
+    ) {
       const sent = await $.ui
         .notify(`Here's your Claude Wrapped for the year ${year} ✻ Open Claude Code to see it.`, {
           title: 'Claude Wrapped',
