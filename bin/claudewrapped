@@ -222,10 +222,12 @@ function readNewLines(file, offset, size, onLine) {
 
 // Session ids are only used to group replies into sessions, so a short hash is enough.
 function hashId(id) { return crypto.createHash('sha256').update(String(id)).digest('hex').slice(0, 12); }
+// The sync state is keyed by a hash of each log path, so no path is written to disk.
+function pathKey(p) { return crypto.createHash('sha256').update(String(p)).digest('hex'); }
 
 // Bring a record from an older ledger up to the current format (idempotent).
 function upgradeRecord(r) {
-  if (r.k !== 'r' || r.v >= LEDGER_VERSION) return r;
+  if (!r || typeof r !== 'object' || r.k !== 'r' || r.v >= LEDGER_VERSION) return r;
   return { ...r, s: hashId(r.s || ''), d: r.d ? projectName(r.d) : '', v: LEDGER_VERSION };
 }
 
@@ -279,7 +281,7 @@ function recordsFromLine(line, file, isSub) {
     else if (Array.isArray(c)) text = c.filter((b) => b && b.type === 'text').map((b) => b.text).join(' ');
     text = text.trim();
     if (!text || text.startsWith('<') || text.startsWith('Caveat:') || text.startsWith('[Request interrupted')) return out;
-    out.push({ k: 'p', id: o.uuid || `${o.sessionId}:${ts}`, ts, w: text.split(/\s+/).length });
+    out.push({ k: 'p', id: o.uuid || `${hashId(o.sessionId || path.basename(file, '.jsonl'))}:${ts}`, ts, w: text.split(/\s+/).length });
   }
   return out;
 }
@@ -298,6 +300,7 @@ function loadLedger(home, years) {
     for (const line of text.split('\n')) {
       if (!line) continue;
       let r; try { r = JSON.parse(line); } catch { continue; }
+      if (!r || typeof r !== 'object') continue;
       const id = r.k + r.id;
       if (!recs.has(id)) recs.set(id, upgradeRecord(r));
     }
@@ -334,7 +337,7 @@ function syncLedger(files, home, onProgress) {
     files.forEach((f, i) => {
       const st = stats[i];
       if (!st) return;
-      const prev = state.files[f];
+      const prev = state.files[pathKey(f)];
       let offset = prev && prev.offset <= st.size ? prev.offset : 0;
       if (prev && offset === st.size && prev.mtimeMs === st.mtimeMs) return;
       todo.push({ f, st, offset });
@@ -356,12 +359,12 @@ function syncLedger(files, home, onProgress) {
         }
       });
       for (const [y, lines] of byYear) fs.appendFileSync(path.join(dir, `${y}.jsonl`), lines.join('\n') + '\n');
-      state.files[f] = { size: st.size, mtimeMs: st.mtimeMs, offset: newOffset };
+      state.files[pathKey(f)] = { size: st.size, mtimeMs: st.mtimeMs, offset: newOffset };
       done += st.size - offset;
       if (onProgress) onProgress(done, totalBytes);
     }
     // Forget logs Claude Code has deleted; their numbers are already in the ledger.
-    const alive = new Set(files);
+    const alive = new Set(files.map(pathKey));
     for (const f of Object.keys(state.files)) if (!alive.has(f)) delete state.files[f];
     state.lastSync = new Date().toISOString();
     const tmp = stateFile + '.tmp';
@@ -622,11 +625,21 @@ function render(stats) {
   return tpl.replace(marker, () => json);
 }
 
+// The command and arguments used to open the HTML, or null when the path is not safe to hand to cmd.exe.
+function openCommand(plat, file, env) {
+  if (plat === 'win32') {
+    if (/["%]/.test(file)) return null;
+    const winCmd = path.join(env.SystemRoot || 'C:\\Windows', 'System32', 'cmd.exe');
+    return [winCmd, ['/d', '/c', 'start', '""', `"${file}"`]];
+  }
+  return plat === 'darwin' ? ['/usr/bin/open', [file]] : ['xdg-open', [file]];
+}
+
 function openFile(file) {
   const plat = process.platform;
-  const winCmd = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'cmd.exe');
-  const [cmd, args] = plat === 'win32' ? [winCmd, ['/c', 'start', '""', `"${file}"`]]
-    : plat === 'darwin' ? ['/usr/bin/open', [file]] : ['xdg-open', [file]];
+  const cmdLine = openCommand(plat, file, process.env);
+  if (!cmdLine) { process.stderr.write('  Not opened: the file path holds a " or % character. Open the file by hand.\n'); return; }
+  const [cmd, args] = cmdLine;
   try {
     const child = spawn(cmd, args, { detached: true, stdio: 'ignore', windowsVerbatimArguments: plat === 'win32' });
     child.on('error', () => {});
