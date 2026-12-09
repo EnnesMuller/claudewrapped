@@ -2,12 +2,10 @@
 
 **Your year with Claude Code, wrapped.** A Spotify-Wrapped-style story of every token you and Claude traded: total tokens, your top models, projects and tools, your busiest day, longest streak, what it would have cost at API prices, and your Claude personality.
 
-<p align="center"><img src="assets/demo.gif" width="300" alt="Claude Wrapped story slides playing one after another"></p>
-
 <p align="center"><b><a href="https://ennesmuller.github.io/claudewrapped/">See the live demo →</a></b> (sample data) · <a href="https://ennesmuller.github.io/claudewrapped/about/">Guide and FAQ</a></p>
 
 ```bash
-npx -y github:EnnesMuller/claudewrapped
+npx -y github:EnnesMuller/claudewrapped#v2.0.0
 ```
 
 It reads the session logs Claude Code already keeps on your machine, so there is nothing to sign into and nothing is uploaded. Install it as a plugin and it pops up by itself: right away with your year so far, and then **every year on December 3** with *"Here's your Claude Wrapped for the year 2026"*. Every slide can be shared straight to Instagram or saved to your photos.
@@ -19,7 +17,7 @@ You need [Node.js](https://nodejs.org) 18 or newer and some Claude Code history.
 ### Option 1: one command
 
 ```bash
-npx -y github:EnnesMuller/claudewrapped
+npx -y github:EnnesMuller/claudewrapped#v2.0.0
 ```
 
 Your Wrapped opens in the browser and is saved as `~/claude-wrapped-<year>.html`.
@@ -65,8 +63,6 @@ Controls in the story: tap or press **→** to skip ahead, **←** to go back, h
 
 Every slide is drawn as a 1080×1920 image, the size of an Instagram or TikTok story.
 
-![Claude Wrapped slides](assets/preview.png)
-
 **Posting yours?** Tag it **#ClaudeWrapped** so others can find it. Make it with `--private` first if you'd rather keep your project names to yourself.
 
 - **On your phone:** tap **Share** at the top of any slide and pick Instagram, or Save Image to put it in your gallery. On the last slide, **Download this card** and **Download all slides** save the images. To get your Wrapped onto your phone, use the link the pop-up and the CLI give you (it starts with `https://ennesmuller.github.io/claudewrapped/#d=`; it holds no project names or folder paths), or tap it in the pop-up in the Claude mobile app.
@@ -80,7 +76,7 @@ The plugin keeps a small ledger of your usage in `~/.claude/claudewrapped/` (see
 
 From December 3 the next session pops up that year's Wrapped. If a session is already open it shows within the hour, and a week before the day the plugin books a notification with the Claude app so it reaches you on the 3rd. Missed it? It waits: the card pops up the next time you open Claude Code anywhere (desktop app, terminal, IDE, or the Claude app on your phone connected to a session), however long after December 3 that is.
 
-Without the plugin, run `claudewrapped --sync` now and then (or keep `cleanupPeriodDays` high) to keep the year complete. `CLAUDEWRAPPED_HOME` moves the ledger, and `--no-ledger` reads the logs directly.
+Without the plugin, run `npx -y github:EnnesMuller/claudewrapped#v2.0.0 --sync` now and then (or keep `cleanupPeriodDays` high) to keep the year complete. `CLAUDEWRAPPED_HOME` moves the ledger, and `--no-ledger` reads the logs directly.
 
 ## What's in it
 
@@ -109,7 +105,13 @@ Costs use Anthropic's public per-token prices for each model, including the cach
 
 ## What the ledger stores
 
-Each ledger line is one reply, one tool call or one prompt. A reply line holds: the message id, the time, the model name, the five token counts, a flag for sub-agent work, the last folder name of the project (for example `my-app`, never the full path), and the first 12 characters of a SHA-256 hash of the session id. A tool line holds the time and the tool name. A prompt line holds the time and a word count. Nothing else is kept: no prompt text, no code, no full paths, no raw session ids. The session hash is only used to group replies into sessions. A ledger from an older version is rewritten to this format the first time you run this version.
+Each ledger line is one JSON record, and the format version is 2. These are all the fields.
+
+- Reply line: `k` (the letter r), `id` (the message id and request id from the log), `ts` (time), `m` (model name), `i`, `o`, `w5`, `w1`, `c` (the five token counts), `s` (the first 12 hex characters of the SHA-256 hash of the session id), `d` (the last folder name of the project, never the full path), `x` (1 for sub-agent work) and `v` (the format version).
+- Tool line: `k` (the letter t), `id` (the tool call id from the log), `ts` and `n` (the tool name).
+- Prompt line: `k` (the letter p), `id` (the prompt id from the log, or a session hash plus the time when the log has none), `ts` and `w` (the word count).
+
+The ledger folder also holds `state.json`. It has the format version, the time of the last sync and, for each log file, a SHA-256 hash of the log's path (not the path), the file size, its modified time and how far it was read. Nothing else is kept: no prompt text, no code, no full paths, no raw session ids. The session hash is only used to group replies into sessions. A ledger from an older version is rewritten to this format the first time you run this version.
 
 ## What this fork changes
 
@@ -119,9 +121,10 @@ This fork is version 2.0.0. Compared with the original it does the following:
 2. It removes the original author's Google verification file, IndexNow key file and Google verification meta tag.
 3. It keeps the MIT license with the original copyright line and adds this fork's line.
 4. The phone link now points to this fork's page and never carries project names or folder paths. The shared page skips the projects slide and the project name in the marathon session. The plugin card therefore copies and shows a link with no project names.
-5. On Windows it opens the HTML with the full path to `cmd.exe` in the system folder, and on macOS with `/usr/bin/open`, so a program in the current folder cannot take their place.
-6. The ledger keeps only the last folder name and a short hash of each session id, and a ledger from the old format is rewritten on first run.
-7. The `/claudewrapped:wrapped` command runs only the plugin's own copy with `node`, and no longer allows `npx` or falls back to a package from npm.
+5. On Windows it opens the HTML with the full path to `cmd.exe` in the system folder, and on macOS with `/usr/bin/open`, so a program in the current folder cannot take their place. It also passes `/d` to `cmd.exe`, and it does not open a file whose path holds a `"` or `%` character.
+6. The ledger keeps only the last folder name and a short hash of each session id, and the sync state is keyed by a hash of each log path. A ledger from the old format is rewritten on first run.
+7. The plugin ignores a stored card whose link points to another site and rebuilds it. The `/claudewrapped:wrapped` command runs only the plugin's own copy with `node`, and no longer allows `npx` or falls back to a package from npm.
+8. It removes the demo images (`og.png`, `demo.gif`, `preview.png`) because they showed other people's addresses. The site has no social preview image for now. Every `npx` line is pinned to the `v2.0.0` tag.
 
 ## Notes
 
