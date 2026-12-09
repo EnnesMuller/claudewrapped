@@ -9,10 +9,9 @@
 <meta name="theme-color" content="#141413">
 <meta property="og:title" content="What is Claude Wrapped? Spotify Wrapped for Claude Code">
 <meta property="og:description" content="A free, open-source year in review for Claude Code: tokens, models, projects, streaks and your Claude personality, as story slides you can share.">
-<meta property="og:image" content="https://ennesmuller.github.io/claudewrapped/og.png">
 <meta property="og:url" content="https://ennesmuller.github.io/claudewrapped/about/">
 <meta property="og:type" content="article">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Ccircle r='40' fill='%23D97757'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -22,9 +21,9 @@
     { "@type": "Question", "name": "What is Claude Wrapped?",
       "acceptedAnswer": { "@type": "Answer", "text": "Claude Wrapped is a free, open-source year in review for Claude Code, in the style of Spotify Wrapped. It reads the session logs Claude Code keeps on your computer and turns them into story slides: total tokens, top models, projects and tools, your busiest day, longest streak, what your usage would cost at API prices, and your Claude personality." } },
     { "@type": "Question", "name": "Is there a Spotify Wrapped for Claude?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Anthropic does not make an official one. Claude Wrapped is an unofficial, open-source tool that gives Claude Code users a Spotify-Wrapped-style recap. Run npx -y github:EnnesMuller/claudewrapped, or install it as a Claude Code plugin and it pops up by itself every December 3." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Anthropic does not make an official one. Claude Wrapped is an unofficial, open-source tool that gives Claude Code users a Spotify-Wrapped-style recap. Run npx -y github:EnnesMuller/claudewrapped#v2.0.0, or install it as a Claude Code plugin and it pops up by itself every December 3." } },
     { "@type": "Question", "name": "How do I see my Claude Code token usage for the whole year?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Run npx -y github:EnnesMuller/claudewrapped with Node.js 18 or newer. It adds up the usage blocks in your Claude Code logs (input, output, cache writes and cache reads, per model) and opens your Wrapped in the browser. Claude Code deletes logs after 30 days by default, so install the plugin, which keeps a small usage ledger, or raise cleanupPeriodDays to keep the full year." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "Run npx -y github:EnnesMuller/claudewrapped#v2.0.0 with Node.js 18 or newer. It adds up the usage blocks in your Claude Code logs (input, output, cache writes and cache reads, per model) and opens your Wrapped in the browser. Claude Code deletes logs after 30 days by default, so install the plugin, which keeps a small usage ledger, or raise cleanupPeriodDays to keep the full year." } },
     { "@type": "Question", "name": "Is Claude Wrapped safe? Does it upload my code?",
       "acceptedAnswer": { "@type": "Answer", "text": "It only reads files on your computer and makes no network requests. The ledger stores counts, timestamps, model and tool names, the last folder name of each project (never the full path) and a short hash of each session id, never your prompts or code. The page it writes loads nothing from the internet. Use --private to replace project names before you share screenshots." } },
     { "@type": "Question", "name": "When does Claude Wrapped come out?",
@@ -71,7 +70,7 @@
 <main><div class="wrap">
   <h2>Get your Claude Wrapped</h2>
   <p>You need <a href="https://nodejs.org">Node.js</a> 18 or newer and some Claude Code history. One command makes your Wrapped and opens it in the browser:</p>
-  <pre>npx -y github:EnnesMuller/claudewrapped</pre>
+  <pre>npx -y github:EnnesMuller/claudewrapped#v2.0.0</pre>
   <p>Or install it as a Claude Code plugin. It pops up right away with your year so far, and again every December 3 with the full year:</p>
   <pre>/plugin marketplace add EnnesMuller/claudewrapped
 /plugin install claudewrapped@claudewrapped</pre>
@@ -100,7 +99,7 @@
   <h3>Is there a Spotify Wrapped for Claude?</h3>
   <p>Anthropic doesn't make an official one. Claude Wrapped is an unofficial, open-source tool that gives Claude Code users a Spotify-Wrapped-style recap, and with the plugin it arrives by itself every December 3.</p>
   <h3>How do I see my Claude Code token usage for the whole year?</h3>
-  <p>Run <code>npx -y github:EnnesMuller/claudewrapped</code>. To keep more than the last 30 days, install the plugin or raise <code>cleanupPeriodDays</code> in <code>~/.claude/settings.json</code>.</p>
+  <p>Run <code>npx -y github:EnnesMuller/claudewrapped#v2.0.0</code>. To keep more than the last 30 days, install the plugin or raise <code>cleanupPeriodDays</code> in <code>~/.claude/settings.json</code>.</p>
   <h3>Is it safe? Does it upload my code?</h3>
   <p>It only reads files on your computer and makes no network requests, and the page it writes loads nothing from the internet. Run it with <code>--private</code> to replace project names before you share screenshots.</p>
   <h3>When does Claude Wrapped come out?</h3>
