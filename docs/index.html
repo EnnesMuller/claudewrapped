@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claude Wrapped: Spotify Wrapped for Claude Code</title>
 <meta name="description" content="Claude Wrapped is a free, open-source Spotify-Wrapped-style recap of your year with Claude Code: total tokens, top models, projects, tools, streaks and your Claude personality. Runs locally.">
-<link rel="canonical" href="https://musfaa.github.io/claudewrapped/">
+<link rel="canonical" href="https://ennesmuller.github.io/claudewrapped/">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -15,23 +15,22 @@
   "description": "A free, open-source Spotify-Wrapped-style year in review for Claude Code. It reads the session logs Claude Code keeps on your computer and turns them into shareable story slides: total tokens, top models, projects, tools, streaks, API-price value and your Claude personality.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Windows, macOS, Linux",
-  "url": "https://musfaa.github.io/claudewrapped/",
-  "downloadUrl": "https://github.com/musfaa/claudewrapped",
-  "installUrl": "https://github.com/musfaa/claudewrapped#get-your-wrapped",
-  "image": "https://musfaa.github.io/claudewrapped/og.png",
+  "url": "https://ennesmuller.github.io/claudewrapped/",
+  "downloadUrl": "https://github.com/EnnesMuller/claudewrapped",
+  "installUrl": "https://github.com/EnnesMuller/claudewrapped#get-your-wrapped",
+  "image": "https://ennesmuller.github.io/claudewrapped/og.png",
   "license": "https://opensource.org/licenses/MIT",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "author": { "@type": "Person", "name": "musfaa", "url": "https://github.com/musfaa" },
-  "sameAs": ["https://github.com/musfaa/claudewrapped"]
+  "author": { "@type": "Person", "name": "EnnesMuller", "url": "https://github.com/EnnesMuller" },
+  "sameAs": ["https://github.com/EnnesMuller/claudewrapped"]
 }
 </script>
-<meta name="google-site-verification" content="ZeUD9fEnvf37H0hzoa6Tfu_jyrcNjNY8ze_Vh1VA-eM">
 <meta name="theme-color" content="#141413">
 <meta property="og:title" content="Claude Wrapped: your year with Claude Code">
 <meta property="og:description" content="Tokens, models, projects, streaks and your Claude personality, as story slides you can share. Runs on your machine.">
-<meta property="og:image" content="https://musfaa.github.io/claudewrapped/og.png">
-<meta property="og:url" content="https://musfaa.github.io/claudewrapped/">
+<meta property="og:image" content="https://ennesmuller.github.io/claudewrapped/og.png">
+<meta property="og:url" content="https://ennesmuller.github.io/claudewrapped/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%23D97757'%3E%3Crect x='-6' y='-48' width='12' height='40' rx='6'/%3E%3Crect x='-6' y='-48' width='12' height='40' rx='6' transform='rotate(45)'/%3E%3Crect x='-6' y='-48' width='12' height='40' rx='6' transform='rotate(90)'/%3E%3Crect x='-6' y='-48' width='12' height='40' rx='6' transform='rotate(135)'/%3E%3Crect x='-6' y='-48' width='12' height='40' rx='6' transform='rotate(180)'/%3E%3Crect x='-6' y='-48' width='12' height='40' rx='6' transform='rotate(225)'/%3E%3Crect x='-6' y='-48' width='12' height='40' rx='6' transform='rotate(270)'/%3E%3Crect x='-6' y='-48' width='12' height='40' rx='6' transform='rotate(315)'/%3E%3C/g%3E%3C/svg%3E">
@@ -167,8 +166,8 @@
 <noscript><div style="max-width:640px;padding:32px;color:#faf9f5;font:16px/1.6 system-ui,sans-serif">
   <h1>Claude Wrapped: Spotify Wrapped for Claude Code</h1>
   <p>Claude Wrapped is a free, open-source recap of your year with Claude Code, in the style of Spotify Wrapped: total tokens, top models, projects and tools, your busiest day, longest streak, API-price value and your Claude personality. It reads the logs Claude Code keeps on your computer, so nothing is uploaded. Turn on JavaScript to play the demo story.</p>
-  <p>Get yours: <code>npx -y @musfaa/claudewrapped</code></p>
-  <p><a href="about/" style="color:#d97757">What is Claude Wrapped? (guide and FAQ)</a> · <a href="https://github.com/musfaa/claudewrapped" style="color:#d97757">Source code on GitHub</a></p>
+  <p>Get yours: <code>npx -y github:EnnesMuller/claudewrapped</code></p>
+  <p><a href="about/" style="color:#d97757">What is Claude Wrapped? (guide and FAQ)</a> · <a href="https://github.com/EnnesMuller/claudewrapped" style="color:#d97757">Source code on GitHub</a></p>
 </div></noscript>
 <main class="stage" id="stage" aria-live="polite">
   <div class="bars" id="bars"></div>
@@ -202,7 +201,7 @@ const INJECTED = /*__WRAPPED_DATA__*/null;
 // ------------------------------------------------------------------ palette (shared by HTML and canvas)
 const C = { ink: '#141413', ink2: '#3d3d3a', ivory: '#faf9f5', paper: '#f0eee6', clay: '#d97757', clayDeep: '#c6613f', kraft: '#d4a27f',
   manilla: '#ebdbbc', olive: '#788c5d', sky: '#6a9bcc', heather: '#cbcadb', fig: '#c46686' };
-const SHARE_BASE = 'https://musfaa.github.io/claudewrapped/';
+const SHARE_BASE = 'https://ennesmuller.github.io/claudewrapped/';
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const FONT = { serif: css('--serif'), sans: css('--sans'), mono: css('--mono') };
 
@@ -260,12 +259,12 @@ function expand(c) {
     totals: { total: t[0], input: t[1], output: t[2], cacheWrite: t[3], cacheRead: t[4], cost: t[5], cacheSaved: t[6], toolCalls: t[7], prompts: t[8],
       words: t[9], sessions: t[10], projects: t[11], activeDays: t[12], activeHours: t[13], cacheHitRate: t[14] },
     models: (c.m || []).map(([name, share, tokens]) => ({ name, share, tokens })),
-    projects: (c.p || []).map(([name, share, tokens, sessions]) => ({ name, share, tokens, sessions })),
+    projects: [], // links never carry project names
     tools: (c.k || []).map(([name, count]) => ({ name, count })), toolKinds: c.kk,
     hours: lvl(c.h), weekdays: lvl(c.w), days, peakHour: c.ph,
     busiestDay: c.bd && { date: c.bd[0], tokens: c.bd[1], responses: c.bd[2] },
     longestStreak: c.ls ? { days: c.ls[0], start: c.ls[1], end: c.ls[2] } : { days: 0 },
-    longestSession: c.se && { project: c.se[0], date: c.se[1], minutes: c.se[2], responses: c.se[3] },
+    longestSession: c.se && { date: c.se[0], minutes: c.se[1], responses: c.se[2] },
     biggestResponse: c.br && { output: c.br[0], model: c.br[1] },
     persona: c.ps && { title: c.ps[0], time: c.ps[1], style: c.ps[2], traits: c.ps[3] },
     shareUrl: location.href.split('#')[0] + location.hash,
@@ -414,7 +413,7 @@ S.push({ id: 'streak', bg: C.manilla, fg: C.ink,
     bd && { t: 'mid', rich: fmtDate(bd.date, { weekday: 'long', month: 'long', day: 'numeric' }), gap: 's' },
     bd && { t: 'body', rich: `**${big(bd.tokens)}** tokens and **${comma(bd.responses)}** replies from Claude.` },
     lse && { t: 'eyebrow', text: 'Marathon session', gap: 'l' },
-    lse && { t: 'body', rich: `**${lse.minutes >= 120 ? (lse.minutes / 60).toFixed(1).replace(/\.0$/, '') + ' hours' : lse.minutes + ' minutes'}** of active work in **${safe(lse.project)}** on ${fmtDate(lse.date)}, with ${comma(lse.responses)} replies.`, gap: 's' },
+    lse && { t: 'body', rich: `**${lse.minutes >= 120 ? (lse.minutes / 60).toFixed(1).replace(/\.0$/, '') + ' hours' : lse.minutes + ' minutes'}** of active work${lse.project ? ` in **${safe(lse.project)}**` : ''} on ${fmtDate(lse.date)}, with ${comma(lse.responses)} replies.`, gap: 's' },
   ] });
 
 S.push({ id: 'model', bg: C.ink, fg: C.ivory, bar: C.clay,
@@ -551,7 +550,7 @@ function finalHTML() {
     <button class="btn ghost" data-act="replay">Replay</button>
   </div>
   ${link ? `<div class="cta gap-s rise final-zone" style="--d:.5"><button class="btn ghost" data-act="copy-link">Copy link to open on your phone</button></div>` : ''}
-  <p class="small gap-m rise final-zone" style="--d:.6;text-align:center">${D.shared ? 'Opened from your private link. ' : ''}Your stats never touched a server. Unofficial fan project. Make your own at<br><a href="https://github.com/musfaa/claudewrapped" target="_blank" rel="noopener"><b>github.com/musfaa/claudewrapped</b></a></p>`;
+  <p class="small gap-m rise final-zone" style="--d:.6;text-align:center">${D.shared ? 'Opened from your private link. ' : ''}Your stats never touched a server. Unofficial fan project. Make your own at<br><a href="https://github.com/EnnesMuller/claudewrapped" target="_blank" rel="noopener"><b>github.com/EnnesMuller/claudewrapped</b></a></p>`;
 }
 
 // ------------------------------------------------------------------ canvas renderer (1080x1920 story images)
@@ -759,7 +758,7 @@ function drawSlide(ctx, s) {
   // brand mark, like a story's header, and a footer for whoever sees the post
   drawSpark(ctx, 4 * CQW + 2.2 * CQW, 4.6 * CQH, 4.4 * CQW, s.bar || s.fg);
   ctx.fillStyle = s.fg; ctx.font = `600 ${3.1 * CQW}px ${FONT.sans}`; ctx.fillText(`Claude Wrapped ${D.label === 'All time' ? '' : D.label}`.trim(), 10 * CQW, 4.6 * CQH + 1.1 * CQW);
-  ctx.globalAlpha = 0.55; ctx.font = `500 ${2.5 * CQW}px ${FONT.sans}`; ctx.textAlign = 'right'; ctx.fillText('github.com/musfaa/claudewrapped', W - 4 * CQW, H - 3 * CQH); ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+  ctx.globalAlpha = 0.55; ctx.font = `500 ${2.5 * CQW}px ${FONT.sans}`; ctx.textAlign = 'right'; ctx.fillText('github.com/EnnesMuller/claudewrapped', W - 4 * CQW, H - 3 * CQH); ctx.textAlign = 'left'; ctx.globalAlpha = 1;
 }
 function fitText(ctx, text, maxW, size, weight, family) {
   let s = size;

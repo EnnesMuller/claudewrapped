@@ -2,12 +2,12 @@
 
 > Claude Wrapped (claudewrapped) is a free, open-source, Spotify-Wrapped-style year in review for Claude Code. It reads the session logs Claude Code keeps on your computer and turns them into shareable 1080x1920 story slides: total tokens, top models, projects and tools, busiest day, longest streak, API-price value and a Claude personality. Nothing is uploaded. Unofficial; not made by Anthropic.
 
-- Get it: `npx -y @musfaa/claudewrapped` (Node.js 18+)
-- Claude Code plugin: `/plugin marketplace add musfaa/claudewrapped` then `/plugin install claudewrapped@claudewrapped`; it pops up every December 3
+- Get it: `npx -y github:EnnesMuller/claudewrapped` (Node.js 18+)
+- Claude Code plugin: `/plugin marketplace add EnnesMuller/claudewrapped` then `/plugin install claudewrapped@claudewrapped`; it pops up every December 3
 - Options: `--year 2025`, `--all`, `--private` (hide project names), `--name`, `--json`
 
 ## Links
 
-- [Guide and FAQ](https://musfaa.github.io/claudewrapped/about/): what it is, how it works, privacy, common questions
-- [Live demo](https://musfaa.github.io/claudewrapped/): the story with sample data
-- [Source code](https://github.com/musfaa/claudewrapped): MIT license
+- [Guide and FAQ](https://ennesmuller.github.io/claudewrapped/about/): what it is, how it works, privacy, common questions
+- [Live demo](https://ennesmuller.github.io/claudewrapped/): the story with sample data
+- [Source code](https://github.com/EnnesMuller/claudewrapped): MIT license
