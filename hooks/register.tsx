@@ -46,6 +46,10 @@ export function dueYear(now: Date): number {
 
 const shownKey = (c: Current) => (c.mode === 'yearly' ? `shown-${c.summary.year}` : 'welcomed')
 
+// A stored card from an older build may point at another site: ignore it and rebuild.
+const SHARE_PREFIX = 'https://ennesmuller.github.io/claudewrapped/'
+const usable = (c: Current | undefined): c is Current => !!c && typeof c.summary?.shareUrl === 'string' && c.summary.shareUrl.startsWith(SHARE_PREFIX)
+
 let busy = false
 
 function cli($: EngineInterface, args: string[]) {
@@ -74,7 +78,8 @@ function headline(c: Current) {
 
 // Open the card if one is waiting. Marked seen only once a surface drew it.
 async function showPending($: EngineInterface, full = false) {
-  const cur = (await $.store.get('current')) as Current | undefined
+  const stored = (await $.store.get('current')) as Current | undefined
+  const cur = usable(stored) ? stored : undefined
   if (!cur || !(await $.store.get('pending'))) return false
   const opened = await $.ui.open({
     id: PANE,
@@ -234,6 +239,7 @@ export const register: Register = on => {
   on('command.run', { command: 'wrapped-popup' }, async $ => {
     const now = new Date(await $.clock.now())
     let cur = (await $.store.get('current')) as Current | undefined
+    if (!usable(cur)) cur = undefined
     const want = dueYear(now) === now.getFullYear() || !cur ? now.getFullYear() : cur.summary.year
     if (!cur || cur.summary.year !== want || now.getTime() - cur.builtAt > HOUR) {
       const s = await build($, want)
@@ -249,7 +255,8 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     const { Box, Text, Button, Link } = $.ui.resolve(e)
-    const cur = (await $.store.get('current')) as Current | undefined
+    const stored = (await $.store.get('current')) as Current | undefined
+    const cur = usable(stored) ? stored : undefined
     if (!cur) return <Text dimColor>Building your Wrapped…</Text>
     const s = cur.summary
     const phone = e.surface === 'mobile'
