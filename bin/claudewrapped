@@ -227,7 +227,14 @@ function pathKey(p) { return crypto.createHash('sha256').update(String(p)).diges
 
 // Bring a record from an older ledger up to the current format (idempotent).
 function upgradeRecord(r) {
-  if (!r || typeof r !== 'object' || r.k !== 'r' || r.v >= LEDGER_VERSION) return r;
+  if (!r || typeof r !== 'object') return r;
+  if (r.k === 'p') {
+    // An older prompt id without a uuid is "<session id>:<ts>"; keep only a hash of the session id.
+    const m = typeof r.id === 'string' && /^(.*):(\d+)$/.exec(r.id);
+    if (!m || /^[0-9a-f]{12}$/.test(m[1])) return r;
+    return { ...r, id: `${hashId(m[1])}:${m[2]}` };
+  }
+  if (r.k !== 'r' || r.v >= LEDGER_VERSION) return r;
   return { ...r, s: hashId(r.s || ''), d: r.d ? projectName(r.d) : '', v: LEDGER_VERSION };
 }
 
@@ -281,7 +288,7 @@ function recordsFromLine(line, file, isSub) {
     else if (Array.isArray(c)) text = c.filter((b) => b && b.type === 'text').map((b) => b.text).join(' ');
     text = text.trim();
     if (!text || text.startsWith('<') || text.startsWith('Caveat:') || text.startsWith('[Request interrupted')) return out;
-    out.push({ k: 'p', id: o.uuid || `${hashId(o.sessionId || path.basename(file, '.jsonl'))}:${ts}`, ts, w: text.split(/\s+/).length });
+    out.push({ k: 'p', id: o.uuid || `${hashId(o.sessionId)}:${ts}`, ts, w: text.split(/\s+/).length });
   }
   return out;
 }
@@ -301,8 +308,9 @@ function loadLedger(home, years) {
       if (!line) continue;
       let r; try { r = JSON.parse(line); } catch { continue; }
       if (!r || typeof r !== 'object') continue;
-      const id = r.k + r.id;
-      if (!recs.has(id)) recs.set(id, upgradeRecord(r));
+      const u = upgradeRecord(r);
+      const id = u.k + u.id;
+      if (!recs.has(id)) recs.set(id, u);
     }
   }
   return recs;

@@ -123,7 +123,7 @@ This fork is version 2.0.0. Compared with the original it does the following:
 4. The phone link now points to this fork's page and never carries project names or folder paths. The shared page skips the projects slide and the project name in the marathon session. The plugin card therefore copies and shows a link with no project names.
 5. On Windows it opens the HTML with the full path to `cmd.exe` in the system folder, and on macOS with `/usr/bin/open`, so a program in the current folder cannot take their place. It also passes `/d` to `cmd.exe`, and it does not open a file whose path holds a `"` or `%` character.
 6. The ledger keeps only the last folder name and a short hash of each session id, and the sync state is keyed by a hash of each log path. A ledger from the old format is rewritten on first run.
-7. The plugin ignores a stored card whose link points to another site and rebuilds it. The `/claudewrapped:wrapped` command runs only the plugin's own copy with `node`, and no longer allows `npx` or falls back to a package from npm.
+7. The plugin never shows or shares a stored card whose link points to another site. A session start drops such a card and goes on with its sync, and the `/wrapped-popup` command builds a new one. The `/claudewrapped:wrapped` command runs only the plugin's own copy with `node`, and no longer allows `npx` or falls back to a package from npm.
 8. It removes the demo images (`og.png`, `demo.gif`, `preview.png`) because they showed other people's addresses. The site has no social preview image for now. Every `npx` line is pinned to the `v2.0.0` tag.
 
 ## Notes

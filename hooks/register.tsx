@@ -115,8 +115,12 @@ async function check($: EngineInterface) {
   try {
     // A card that had nowhere to draw yet goes first.
     if (await $.store.get('pending')) {
-      await showPending($)
-      return
+      if (usable((await $.store.get('current')) as Current | undefined)) {
+        await showPending($)
+        return
+      }
+      // A card left by another build is never shown: drop it and go on, so the sync below still runs.
+      await $.store.set('pending', false)
     }
     const now = new Date(await $.clock.now())
     const year = now.getFullYear()
