@@ -4,6 +4,8 @@
 
 <p align="center"><b><a href="https://ennesmuller.github.io/claudewrapped/">See the live demo →</a></b> (sample data) · <a href="https://ennesmuller.github.io/claudewrapped/about/">Guide and FAQ</a></p>
 
+<p align="center"><img src="assets/wrapped-preview.png" alt="Five slides of Claude Wrapped made from demo data: the title, total tokens, top model, peak hour and Claude personality" width="100%"></p>
+
 ```bash
 npx -y github:EnnesMuller/claudewrapped#v2.0.0
 ```
@@ -124,7 +126,7 @@ This fork is version 2.0.0. Compared with the original it does the following:
 5. On Windows it opens the HTML with the full path to `cmd.exe` in the system folder, and on macOS with `/usr/bin/open`, so a program in the current folder cannot take their place. It also passes `/d` to `cmd.exe`, and it does not open a file whose path holds a `"` or `%` character.
 6. The ledger keeps only the last folder name and a short hash of each session id, and the sync state is keyed by a hash of each log path. A ledger from the old format is rewritten on first run.
 7. The plugin never shows or shares a stored card whose link points to another site. A session start drops such a card and goes on with its sync, and the `/wrapped-popup` command builds a new one. The `/claudewrapped:wrapped` command runs only the plugin's own copy with `node`, and no longer allows `npx` or falls back to a package from npm.
-8. It removes the demo images (`og.png`, `demo.gif`, `preview.png`) because they showed other people's addresses. The site has no social preview image for now. Every `npx` line is pinned to the `v2.0.0` tag.
+8. It removes the original demo images (`og.png`, `demo.gif`, `preview.png`) because they showed other people's addresses. The preview at the top of this README is new, made from this fork's demo data. The site has no social preview image for now. Every `npx` line is pinned to the `v2.0.0` tag.
 
 ## Notes
 
