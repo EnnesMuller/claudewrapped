@@ -4,10 +4,10 @@
 
 <p align="center"><img src="assets/demo.gif" width="300" alt="Claude Wrapped story slides playing one after another"></p>
 
-<p align="center"><b><a href="https://musfaa.github.io/claudewrapped/">See the live demo →</a></b> (sample data) · <a href="https://musfaa.github.io/claudewrapped/about/">Guide and FAQ</a> · <a href="https://www.npmjs.com/package/@musfaa/claudewrapped">npm</a></p>
+<p align="center"><b><a href="https://ennesmuller.github.io/claudewrapped/">See the live demo →</a></b> (sample data) · <a href="https://ennesmuller.github.io/claudewrapped/about/">Guide and FAQ</a></p>
 
 ```bash
-npx -y @musfaa/claudewrapped
+npx -y github:EnnesMuller/claudewrapped
 ```
 
 It reads the session logs Claude Code already keeps on your machine, so there is nothing to sign into and nothing is uploaded. Install it as a plugin and it pops up by itself: right away with your year so far, and then **every year on December 3** with *"Here's your Claude Wrapped for the year 2026"*. Every slide can be shared straight to Instagram or saved to your photos.
@@ -19,7 +19,7 @@ You need [Node.js](https://nodejs.org) 18 or newer and some Claude Code history.
 ### Option 1: one command
 
 ```bash
-npx -y @musfaa/claudewrapped
+npx -y github:EnnesMuller/claudewrapped
 ```
 
 Your Wrapped opens in the browser and is saved as `~/claude-wrapped-<year>.html`.
@@ -29,7 +29,7 @@ Your Wrapped opens in the browser and is saved as `~/claude-wrapped-<year>.html`
 Inside Claude Code (terminal, desktop app or IDE), add the marketplace and install the plugin:
 
 ```
-/plugin marketplace add musfaa/claudewrapped
+/plugin marketplace add EnnesMuller/claudewrapped
 /plugin install claudewrapped@claudewrapped
 ```
 
@@ -42,13 +42,6 @@ You can also make one any time:
 ```
 
 You can pass the same options as the CLI, for example `/claudewrapped:wrapped --all --private`. `/wrapped-popup` brings the card back, filling the window.
-
-### Option 3: install the CLI globally
-
-```bash
-npm install -g @musfaa/claudewrapped
-claudewrapped
-```
 
 ## Options
 
@@ -76,14 +69,14 @@ Every slide is drawn as a 1080×1920 image, the size of an Instagram or TikTok s
 
 **Posting yours?** Tag it **#ClaudeWrapped** so others can find it. Make it with `--private` first if you'd rather keep your project names to yourself.
 
-- **On your phone:** tap **Share** at the top of any slide and pick Instagram, or Save Image to put it in your gallery. On the last slide, **Download this card** and **Download all slides** save the images. To get your Wrapped onto your phone, use the link the pop-up and the CLI give you (it starts with `https://musfaa.github.io/claudewrapped/#d=`), or tap it in the pop-up in the Claude mobile app.
+- **On your phone:** tap **Share** at the top of any slide and pick Instagram, or Save Image to put it in your gallery. On the last slide, **Download this card** and **Download all slides** save the images. To get your Wrapped onto your phone, use the link the pop-up and the CLI give you (it starts with `https://ennesmuller.github.io/claudewrapped/#d=`; it holds no project names or folder paths), or tap it in the pop-up in the Claude mobile app.
 - **On a computer** (Claude desktop app, browser, terminal): **Save** downloads the slide as a PNG; **Download all slides** saves the set.
 
-The link carries your stats, compressed, after the `#`. Browsers never send that part to a server, so the page reads it on your device and nothing is stored anywhere. Anyone you give the link to can see those stats, so share the images and keep the link to yourself (or make it with `--private`).
+The link carries your numbers, compressed, after the `#`: totals, models, tools, hours and dates. It never carries project names or folder paths. Browsers never send that part to a server, so the page reads it on your device and nothing is stored anywhere. Anyone you give the link to can see those numbers, so share it only with people you trust.
 
 ## Every December 3
 
-The plugin keeps a small ledger of your usage in `~/.claude/claudewrapped/` (counts, timestamps, model and tool names, folder names; never your prompts or code). Claude Code deletes old session logs after 30 days, so without it a December Wrapped would only see one month. The ledger is topped up in the background each time a session starts and takes well under a second once it is built.
+The plugin keeps a small ledger of your usage in `~/.claude/claudewrapped/` (see "What the ledger stores" below; never your prompts or code). Claude Code deletes old session logs after 30 days, so without it a December Wrapped would only see one month. The ledger is topped up in the background each time a session starts and takes well under a second once it is built.
 
 From December 3 the next session pops up that year's Wrapped. If a session is already open it shows within the hour, and a week before the day the plugin books a notification with the Claude app so it reaches you on the 3rd. Missed it? It waits: the card pops up the next time you open Claude Code anywhere (desktop app, terminal, IDE, or the Claude app on your phone connected to a session), however long after December 3 that is.
 
@@ -112,7 +105,23 @@ Claude Code writes every session to `~/.claude/projects/<project>/<session>.json
 
 Costs use Anthropic's public per-token prices for each model, including the cache write and cache read rates. If you're on a Pro or Max plan you didn't pay this; think of it as the value of what you used.
 
-**Privacy:** the script only reads files on your computer and makes no network requests. The HTML it writes has your stats baked in and loads nothing from the internet. Project folder names appear in the story, so use `--private` before sharing screenshots. The share card never includes project names.
+**Privacy:** the script only reads files on your computer and makes no network requests. The HTML it writes has your stats baked in and loads nothing from the internet. Project folder names appear in that local HTML file, so use `--private` before sharing it or screenshots. The phone link never includes project names.
+
+## What the ledger stores
+
+Each ledger line is one reply, one tool call or one prompt. A reply line holds: the message id, the time, the model name, the five token counts, a flag for sub-agent work, the last folder name of the project (for example `my-app`, never the full path), and the first 12 characters of a SHA-256 hash of the session id. A tool line holds the time and the tool name. A prompt line holds the time and a word count. Nothing else is kept: no prompt text, no code, no full paths, no raw session ids. The session hash is only used to group replies into sessions. A ledger from an older version is rewritten to this format the first time you run this version.
+
+## What this fork changes
+
+This fork is version 2.0.0. Compared with the original it does the following:
+
+1. It is rebranded to EnnesMuller. The package is marked private so it can never be published to npm by mistake. Install it from GitHub with the lines above.
+2. It removes the original author's Google verification file, IndexNow key file and Google verification meta tag.
+3. It keeps the MIT license with the original copyright line and adds this fork's line.
+4. The phone link now points to this fork's page and never carries project names or folder paths. The shared page skips the projects slide and the project name in the marathon session. The plugin card therefore copies and shows a link with no project names.
+5. On Windows it opens the HTML with the full path to `cmd.exe` in the system folder, and on macOS with `/usr/bin/open`, so a program in the current folder cannot take their place.
+6. The ledger keeps only the last folder name and a short hash of each session id, and a ledger from the old format is rewritten on first run.
+7. The `/claudewrapped:wrapped` command runs only the plugin's own copy with `node`, and no longer allows `npx` or falls back to a package from npm.
 
 ## Notes
 
@@ -132,4 +141,4 @@ Open `docs/index.html?slide=5&still` to jump to a slide and freeze it while you 
 
 ## License
 
-MIT. Claude Wrapped (claudewrapped) is an unofficial fan project and is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
+Based on [musfaa/claudewrapped](https://github.com/musfaa/claudewrapped) (MIT). Claude Wrapped (claudewrapped) is an unofficial fan project and is not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
