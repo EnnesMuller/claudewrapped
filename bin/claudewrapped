@@ -16,6 +16,7 @@ const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
 const { pathToFileURL } = require('url');
+const crypto = require('crypto');
 
 const VERSION = require('../package.json').version;
 
@@ -180,9 +181,10 @@ function forEachLine(file, onLine) {
 // the plugin, at the start of every session) copies new usage records into
 // ~/.claude/claudewrapped/ledger/<year>.jsonl and remembers how far it read
 // each log, so the yearly Wrapped stays complete and later runs are quick.
-// Only counts, timestamps, model and tool names and the folder name are kept.
+// Only counts, timestamps, model and tool names, the last folder name (never
+// the full path) and a short hash of each session id are kept.
 // ---------------------------------------------------------------------------
-const LEDGER_VERSION = 1;
+const LEDGER_VERSION = 2;
 function homeDir() {
   return path.resolve(process.env.CLAUDEWRAPPED_HOME || path.join(os.homedir(), '.claude', 'claudewrapped'));
 }
@@ -218,6 +220,37 @@ function readNewLines(file, offset, size, onLine) {
   return pos - carry.length;
 }
 
+// Session ids are only used to group replies into sessions, so a short hash is enough.
+function hashId(id) { return crypto.createHash('sha256').update(String(id)).digest('hex').slice(0, 12); }
+
+// Bring a record from an older ledger up to the current format (idempotent).
+function upgradeRecord(r) {
+  if (r.k !== 'r' || r.v >= LEDGER_VERSION) return r;
+  return { ...r, s: hashId(r.s || ''), d: r.d ? projectName(r.d) : '', v: LEDGER_VERSION };
+}
+
+// Rewrite ledger files written by an older version so no full path or raw session id stays on disk.
+function migrateLedger(dir) {
+  for (const y of ledgerYears(dir)) {
+    const file = path.join(dir, `${y}.jsonl`);
+    let text;
+    try { text = fs.readFileSync(file, 'utf8'); } catch { continue; }
+    let changed = false;
+    const lines = text.split('\n').map((line) => {
+      if (!line) return line;
+      let r; try { r = JSON.parse(line); } catch { return line; }
+      const u = upgradeRecord(r);
+      if (u === r) return line;
+      changed = true;
+      return JSON.stringify(u);
+    });
+    if (!changed) continue;
+    const tmp = file + '.tmp';
+    fs.writeFileSync(tmp, lines.join('\n'));
+    fs.renameSync(tmp, file);
+  }
+}
+
 // Turn one log line into ledger records.
 function recordsFromLine(line, file, isSub) {
   const out = [];
@@ -231,7 +264,7 @@ function recordsFromLine(line, file, isSub) {
     const u = msg.usage, cc = u.cache_creation || {};
     const cw1 = cc.ephemeral_1h_input_tokens || 0, cwTotal = u.cache_creation_input_tokens || 0;
     out.push({ k: 'r', id: key, ts, m: msg.model, i: u.input_tokens || 0, o: u.output_tokens || 0, w5: Math.max(0, cwTotal - cw1), w1: cw1,
-      c: u.cache_read_input_tokens || 0, s: o.sessionId || path.basename(file, '.jsonl'), d: o.cwd || '', x: isSub || o.isSidechain ? 1 : 0 });
+      c: u.cache_read_input_tokens || 0, s: hashId(o.sessionId || path.basename(file, '.jsonl')), d: o.cwd ? projectName(o.cwd) : '', x: isSub || o.isSidechain ? 1 : 0, v: LEDGER_VERSION });
     if (Array.isArray(msg.content)) {
       for (const b of msg.content) if (b && b.type === 'tool_use' && b.name) out.push({ k: 't', id: b.id || `${key}:${b.name}`, ts, n: b.name });
     }
@@ -266,7 +299,7 @@ function loadLedger(home, years) {
       if (!line) continue;
       let r; try { r = JSON.parse(line); } catch { continue; }
       const id = r.k + r.id;
-      if (!recs.has(id)) recs.set(id, r);
+      if (!recs.has(id)) recs.set(id, upgradeRecord(r));
     }
   }
   return recs;
@@ -293,7 +326,7 @@ function syncLedger(files, home, onProgress) {
   try {
     const stateFile = path.join(home, 'state.json');
     let state = readJSON(stateFile, null);
-    if (!state || state.version !== LEDGER_VERSION) state = { version: LEDGER_VERSION, files: {} };
+    if (!state || state.version !== LEDGER_VERSION) { migrateLedger(dir); state = { version: LEDGER_VERSION, files: {} }; }
     const known = new Set(loadLedger(home).keys());
     const stats = files.map((f) => { try { return fs.statSync(f); } catch { return null; } });
     const todo = [];
@@ -405,7 +438,7 @@ function aggregate({ responses, prompts, tools: toolUses }, opts) {
     m.tokens += tokens; m.output += r.out; m.cost += cost; m.responses++;
     models.set(mName, m);
 
-    const pName = projectName(sessionCwd.get(r.sid) || r.cwd);
+    const pName = sessionCwd.get(r.sid) || r.cwd || 'Unknown';
     const pr = projects.get(pName) || { name: pName, tokens: 0, responses: 0, sessions: new Set(), cost: 0 };
     pr.tokens += tokens; pr.responses++; pr.cost += cost; pr.sessions.add(r.sid);
     projects.set(pName, pr);
@@ -539,7 +572,8 @@ function persona(D) {
 
 // A link that opens this Wrapped on any device (for sharing from a phone).
 // The stats ride in the #fragment, which browsers never send to the server.
-const SHARE_BASE = 'https://musfaa.github.io/claudewrapped/';
+// The payload never holds project names or folder paths.
+const SHARE_BASE = 'https://ennesmuller.github.io/claudewrapped/';
 function shareUrl(D) {
   const zlib = require('zlib');
   const T = D.totals;
@@ -550,12 +584,11 @@ function shareUrl(D) {
     t: [T.total, T.input, T.output, T.cacheWrite, T.cacheRead, r(T.cost, 2), r(T.cacheSaved), T.toolCalls, T.prompts, T.words, T.sessions, T.projects,
       T.activeDays, r(T.activeHours, 1), r(T.cacheHitRate, 4)],
     m: D.models.slice(0, 5).map((m) => [m.name, r(m.share, 4), m.tokens]),
-    p: D.projects.filter((p) => p.name !== 'Unknown').slice(0, 5).map((p) => [p.name, r(p.share, 4), p.tokens, p.sessions]),
     k: D.tools.slice(0, 5).map((t) => [t.name, t.count]), kk: D.toolKinds,
     h: levels(D.hours), w: levels(D.weekdays), ph: D.peakHour,
     bd: D.busiestDay ? [D.busiestDay.date, D.busiestDay.tokens, D.busiestDay.responses] : undefined,
     ls: D.longestStreak && D.longestStreak.start ? [D.longestStreak.days, D.longestStreak.start, D.longestStreak.end] : undefined,
-    se: D.longestSession ? [D.longestSession.project, D.longestSession.date, D.longestSession.minutes, D.longestSession.responses] : undefined,
+    se: D.longestSession ? [D.longestSession.date, D.longestSession.minutes, D.longestSession.responses] : undefined,
     br: D.biggestResponse ? [D.biggestResponse.output, D.biggestResponse.model] : undefined,
     ps: D.persona ? [D.persona.title, D.persona.time, D.persona.style, D.persona.traits] : undefined,
   };
@@ -570,7 +603,7 @@ function shareUrl(D) {
   let url = encode(c);
   // Phone apps cap link length; the heatmap is the first thing to go.
   if (url.length > 1900) { delete c.d; url = encode(c); }
-  if (url.length > 1900) { c.p = c.p.slice(0, 3); c.m = c.m.slice(0, 3); c.k = c.k.slice(0, 3); url = encode(c); }
+  if (url.length > 1900) { c.m = c.m.slice(0, 3); c.k = c.k.slice(0, 3); url = encode(c); }
   return url;
 }
 
@@ -591,8 +624,9 @@ function render(stats) {
 
 function openFile(file) {
   const plat = process.platform;
-  const [cmd, args] = plat === 'win32' ? ['cmd', ['/c', 'start', '""', `"${file}"`]]
-    : plat === 'darwin' ? ['open', [file]] : ['xdg-open', [file]];
+  const winCmd = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'cmd.exe');
+  const [cmd, args] = plat === 'win32' ? [winCmd, ['/c', 'start', '""', `"${file}"`]]
+    : plat === 'darwin' ? ['/usr/bin/open', [file]] : ['xdg-open', [file]];
   try {
     const child = spawn(cmd, args, { detached: true, stdio: 'ignore', windowsVerbatimArguments: plat === 'win32' });
     child.on('error', () => {});
