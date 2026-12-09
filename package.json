@@ -1,6 +1,7 @@
 {
-  "name": "@musfaa/claudewrapped",
-  "version": "1.3.1",
+  "name": "claudewrapped",
+  "version": "2.0.0",
+  "private": true,
   "description": "Claude Wrapped: Spotify Wrapped for Claude Code. A year-in-review story of your tokens, models, projects, streaks and Claude personality, built from your local Claude Code logs.",
   "keywords": [
     "claude",
@@ -15,15 +16,15 @@
     "stats",
     "cli"
   ],
-  "homepage": "https://musfaa.github.io/claudewrapped/",
+  "homepage": "https://ennesmuller.github.io/claudewrapped/",
   "bugs": {
-    "url": "https://github.com/musfaa/claudewrapped/issues"
+    "url": "https://github.com/EnnesMuller/claudewrapped/issues"
   },
   "license": "MIT",
-  "author": "musfaa (https://github.com/musfaa)",
+  "author": "EnnesMuller (https://github.com/EnnesMuller)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/musfaa/claudewrapped.git"
+    "url": "git+https://github.com/EnnesMuller/claudewrapped.git"
   },
   "bin": {
     "claudewrapped": "bin/claudewrapped"
